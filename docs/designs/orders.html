@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordine · DIPN Invest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/dipn.css">
+<style>
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  margin-bottom: 32px;
+}
+.stat-cell {
+  padding: 20px 22px;
+  border-right: 1px solid var(--hairline);
+}
+.stat-cell:last-child { border-right: none; }
+.stat-cell .l {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.stat-cell .v {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: -0.015em;
+  font-feature-settings: "tnum";
+}
+.stat-cell .v small {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-4);
+  margin-left: 6px;
+  letter-spacing: 0.06em;
+}
+
+.filter-strip {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  border: 1px solid var(--rule);
+  border-bottom: none;
+  background: var(--paper-2);
+}
+.filter-strip input,
+.filter-strip select {
+  background: var(--paper);
+  border: 1px solid var(--hairline-2);
+  padding: 8px 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.filter-strip input { min-width: 160px; }
+.filter-strip .spacer { flex: 1; }
+
+.orders-table-wrap {
+  border: 1px solid var(--rule);
+  border-top: none;
+  background: var(--paper);
+  margin-bottom: 12px;
+}
+
+.dtable td.side {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.dtable td.side.buy { color: var(--gain); }
+.dtable td.side.sell { color: var(--loss); }
+.dtable td.side .badge {
+  display: inline-block;
+  padding: 3px 8px;
+}
+.dtable td.side.buy .badge { background: var(--gain-tint); }
+.dtable td.side.sell .badge { background: var(--loss-tint); }
+
+.dtable td.status .pill { font-size: 10px; }
+.dtable td.status .pill.filled { background: var(--gain-tint); color: var(--gain); }
+.dtable td.status .pill.pending { background: rgba(194,139,0,0.15); color: var(--gold); }
+.dtable td.status .pill.cancelled { background: var(--paper-3); color: var(--ink-4); }
+
+.expand-row td {
+  padding: 0;
+  background: var(--paper-2);
+}
+.expand-content {
+  padding: 22px 28px;
+  border-bottom: 1px solid var(--hairline);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px 32px;
+}
+.expand-content .field-pair {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.expand-content .field-pair .l {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  font-weight: 600;
+}
+.expand-content .field-pair .v {
+  font-size: 14px;
+  color: var(--ink);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.expand-content .field-pair .v.serif {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.expand-content .timeline {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+  border-top: 1px solid var(--hairline);
+  padding-top: 16px;
+}
+.expand-content .timeline h4 {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.expand-content .timeline ul { list-style: none; }
+.expand-content .timeline li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 12px;
+  border-bottom: 1px dashed var(--hairline);
+}
+.expand-content .timeline li:last-child { border-bottom: none; }
+.expand-content .timeline li time {
+  font-family: var(--mono);
+  color: var(--ink-4);
+  font-size: 11px;
+}
+.expand-content .timeline li .status-dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: var(--emerald);
+}
+.expand-content .timeline li.cancelled .status-dot { background: var(--loss); }
+.expand-content .timeline li.pending .status-dot { background: var(--gold); }
+
+.expand-content .actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.pagination .pages {
+  display: flex;
+  gap: 4px;
+}
+.pagination .pages button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--hairline-2);
+  background: var(--paper);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  transition: background 150ms ease, color 150ms ease;
+}
+.pagination .pages button:hover { background: var(--paper-2); }
+.pagination .pages button.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+@media (max-width: 1180px) {
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .stat-cell:nth-child(2) { border-right: none; }
+  .stat-cell:nth-child(1), .stat-cell:nth-child(2) { border-bottom: 1px solid var(--hairline); }
+}
+@media (max-width: 720px) {
+  .stats-row { grid-template-columns: 1fr; }
+  .stat-cell { border-right: none; border-bottom: 1px solid var(--hairline); }
+  .stat-cell:last-child { border-bottom: none; }
+  .expand-content { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-top">
+    <a href="dashboard-editorial.html" class="brand"><span>DIPN</span><span class="amp">&amp;</span><span>Invest</span> <span class="vol">Vol I · 04</span></a>
+    <div class="tape"><div class="tape-track" id="tapeTrack"></div></div>
+    <div class="masthead-tools">
+      <button class="tool-btn"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+      <div class="notif-wrap">
+        <button class="tool-btn" id="notifBtn"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="badge" id="notifBadge">3</span></button>
+        <div class="notif-dropdown" id="notifDropdown">
+          <header><span>Notificări</span><a href="#" id="markAllRead">Marchează tot</a></header>
+          <div class="notif-item"><div class="dot"></div><div class="body"><strong>Ordinul EL executat</strong><span>50 acțiuni Electrica @ 11,28 RON.</span></div><time>2m</time></div>
+          <div class="notif-item"><div class="dot"></div><div class="body"><strong>Ordinul SNP în piață</strong><span>1 200 acțiuni așteaptă matching.</span></div><time>14m</time></div>
+          <div class="notif-item"><div class="dot"></div><div class="body"><strong>Modul nou disponibil</strong><span>„Tipuri de ordine" e gata.</span></div><time>1h</time></div>
+        </div>
+      </div>
+      <button class="user-chip"><span class="avatar">A</span><span><span class="name">Andra M.</span><br><span class="tier">Free · 02</span></span></button>
+    </div>
+  </div>
+  <nav class="subnav">
+    <ul>
+      <li><a href="dashboard-editorial.html">Acasă</a></li>
+      <li><a href="portfolio.html">Piață</a></li>
+      <li><a href="portfolio.html">Portofoliu</a></li>
+      <li><a href="watchlist.html">Watchlist</a></li>
+      <li><a href="orders.html" class="active">Ordine</a></li>
+      <li><a href="alerts.html">Alerte</a></li>
+      <li><a href="education.html">Educație</a></li>
+    </ul>
+    <div class="right">
+      <span><span class="live-dot"></span> Sesiune BVB · <strong id="liveClock">—</strong></span>
+      <span>Date · <strong>delayed 15min</strong></span>
+    </div>
+  </nav>
+</header>
+
+<div class="shell">
+  <aside class="sidebar">
+    <h6>Investitor</h6>
+    <ul>
+      <li><a href="dashboard-editorial.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Cabinetul meu</a></li>
+      <li><a href="portfolio.html"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="3" y1="13" x2="21" y2="13"/></svg>Portofoliu<span class="count">5</span></a></li>
+      <li><a href="watchlist.html"><svg viewBox="0 0 24 24"><path d="M12 2v3"/><path d="M12 19v3"/><circle cx="12" cy="12" r="9"/><path d="M3 12h3"/><path d="M18 12h3"/></svg>Watchlist<span class="count">8</span></a></li>
+      <li><a href="orders.html" class="active"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Ordine<span class="count">2</span></a></li>
+      <li><a href="alerts.html"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Alerte<span class="count">4</span></a></li>
+    </ul>
+    <h6>Învățare</h6>
+    <ul>
+      <li><a href="education.html"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Cursuri</a></li>
+      <li><a href="paper-trading.html"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Paper trading</a></li>
+      <li><a href="glossary.html"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v13H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v13h10z"/></svg>Glosar BVB</a></li>
+    </ul>
+    <div class="tier-card">
+      <div class="tag">Free · 30 zile</div>
+      <h4>Istoric complet</h4>
+      <p>Pe Premium ai acces la istoricul integral și export în CSV/PDF.</p>
+      <button onclick="showToast('Te ducem spre upgrade…', 'Premium')">Upgrade · 39 RON</button>
+    </div>
+    <div class="colophon">v0.4.0 · build 2026.05.09<br>Status: piață deschisă</div>
+  </aside>
+
+  <main class="main">
+
+    <div class="crumb">
+      <span class="left">Ordine · Pagina B3</span>
+      <span>Actualizat: <strong id="lastUpdate">—</strong></span>
+    </div>
+
+    <div class="page-title">
+      <div>
+        <div class="kicker">Capitolul I · Activitate</div>
+        <h1>Toate ordinele tale, <em>citite cronologic.</em></h1>
+        <p class="lede">Filtrează după status, dată sau ticker. Apasă orice rând pentru a desfășura detalii — momente de execuție, comisioane, partial fills.</p>
+      </div>
+      <div class="meta">Broker · GoldRing<br><strong>Conectat</strong></div>
+    </div>
+
+    <!-- Stats -->
+    <section class="stats-row">
+      <div class="stat-cell">
+        <div class="l">Total ordine · 30 zile</div>
+        <div class="v">42 <small>ordine</small></div>
+      </div>
+      <div class="stat-cell">
+        <div class="l">Volum tranzacționat</div>
+        <div class="v">68 412 <small>RON</small></div>
+      </div>
+      <div class="stat-cell">
+        <div class="l">Fill rate</div>
+        <div class="v">88,4<small>%</small></div>
+      </div>
+      <div class="stat-cell">
+        <div class="l">Comisioane plătite</div>
+        <div class="v">204,80 <small>RON</small></div>
+      </div>
+    </section>
+
+    <!-- Filter tabs + filter row -->
+    <div class="toggle-group" id="statusTabs" role="tablist" style="margin-bottom: 0;">
+      <button class="active" data-status="all">Toate <span class="pill-count" id="cAll">0</span></button>
+      <button data-status="pending">În piață <span class="pill-count" id="cPending">0</span></button>
+      <button data-status="filled">Executate <span class="pill-count" id="cFilled">0</span></button>
+      <button data-status="cancelled">Anulate <span class="pill-count" id="cCancelled">0</span></button>
+    </div>
+
+    <div class="filter-strip">
+      <input type="text" id="searchOrder" placeholder="Caută ticker sau ID ordin">
+      <select id="filterSide">
+        <option value="all">Toate · Buy / Sell</option>
+        <option value="BUY">Doar Buy</option>
+        <option value="SELL">Doar Sell</option>
+      </select>
+      <select id="filterDate">
+        <option value="30">Ultimele 30 de zile</option>
+        <option value="7">Ultima săptămână</option>
+        <option value="1">Astăzi</option>
+        <option value="365">Anul curent</option>
+      </select>
+      <div class="spacer"></div>
+      <button class="btn btn--sm" onclick="showToast('Export pe Premium.', 'Tier necesar', true)">Export CSV</button>
+      <a href="dashboard-editorial.html" class="btn btn--primary btn--sm">+ Ordin nou</a>
+    </div>
+
+    <div class="orders-table-wrap">
+      <table class="dtable" id="ordersTable">
+        <thead>
+          <tr>
+            <th data-sort="time">Data · Ora</th>
+            <th data-sort="ticker">Ticker</th>
+            <th data-sort="side">Side</th>
+            <th data-sort="type">Tip</th>
+            <th data-sort="qty" class="num">Cantitate</th>
+            <th data-sort="price" class="num">Preț</th>
+            <th data-sort="total" class="num">Total</th>
+            <th data-sort="status">Status</th>
+            <th>ID</th>
+          </tr>
+        </thead>
+        <tbody id="ordersBody"></tbody>
+      </table>
+    </div>
+
+    <div class="pagination">
+      <span>Afișând <strong id="pageRange">1–10</strong> din <strong id="pageTotal">42</strong> ordine</span>
+      <div class="pages">
+        <button id="prevPage">‹</button>
+        <button class="active">1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>4</button>
+        <button>5</button>
+        <button id="nextPage">›</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer class="foot">
+  <span>DIPN Invest SRL · Reglementat ASF · Date BVB delayed 15 min pe Free</span>
+  <span>Tipărit digital cu Fraunces &amp; Inter · © 2026</span>
+</footer>
+
+<script src="assets/dipn.js"></script>
+<script>
+(function () {
+  'use strict';
+  const fmt = window.fmtRON;
+
+  // ============================================================
+  // ORDER DATA
+  // ============================================================
+  const orders = [
+    { id: 'OR-2811',  time: '14:09 · 9 mai',  ticker: 'EL',   side: 'BUY',  type: 'LIMIT',  tif: 'Zi',  qty: 50,    price: 11.28,  status: 'filled',    venue: 'BVB Main', fee: 1.69, fillTime: '14:09:42' },
+    { id: 'OR-2810',  time: '13:42 · 9 mai',  ticker: 'SNP',  side: 'SELL', type: 'LIMIT',  tif: 'GTD', qty: 1200,  price: 0.615,  status: 'pending',   venue: 'BVB Main', fee: 0,    fillTime: null },
+    { id: 'OR-2809',  time: '11:18 · 9 mai',  ticker: 'TLV',  side: 'BUY',  type: 'LIMIT',  tif: 'Zi',  qty: 30,    price: 28.15,  status: 'filled',    venue: 'BVB Main', fee: 2.53, fillTime: '11:18:09' },
+    { id: 'OR-2808',  time: '10:01 · 9 mai',  ticker: 'H2O',  side: 'BUY',  type: 'MARKET', tif: 'Zi',  qty: 20,    price: 12.02,  status: 'filled',    venue: 'BVB Main', fee: 0.99, fillTime: '10:01:00' },
+    { id: 'OR-2802',  time: '15:48 · 8 mai',  ticker: 'FP',   side: 'SELL', type: 'LIMIT',  tif: 'Zi',  qty: 500,   price: 2.12,   status: 'cancelled', venue: 'BVB Main', fee: 0,    fillTime: null },
+    { id: 'OR-2798',  time: '11:12 · 8 mai',  ticker: 'DIGI', side: 'BUY',  type: 'STOP',   tif: 'GTC', qty: 5,     price: 64.50,  status: 'filled',    venue: 'BVB Main', fee: 0.99, fillTime: '11:34:21' },
+    { id: 'OR-2784',  time: '09:55 · 7 mai',  ticker: 'BRD',  side: 'BUY',  type: 'LIMIT',  tif: 'Zi',  qty: 40,    price: 21.00,  status: 'filled',    venue: 'BVB Main', fee: 2.52, fillTime: '09:56:48' },
+    { id: 'OR-2776',  time: '14:22 · 6 mai',  ticker: 'TGN',  side: 'SELL', type: 'MARKET', tif: 'Zi',  qty: 4,     price: 380.00, status: 'cancelled', venue: 'BVB Main', fee: 0,    fillTime: null },
+    { id: 'OR-2768',  time: '10:30 · 6 mai',  ticker: 'EL',   side: 'SELL', type: 'LIMIT',  tif: 'GTD', qty: 100,   price: 11.40,  status: 'filled',    venue: 'BVB Main', fee: 3.42, fillTime: '12:14:09' },
+    { id: 'OR-2752',  time: '11:08 · 4 mai',  ticker: 'TLV',  side: 'BUY',  type: 'LIMIT',  tif: 'Zi',  qty: 50,    price: 27.80,  status: 'filled',    venue: 'BVB Main', fee: 4.17, fillTime: '11:08:55' },
+    { id: 'OR-2741',  time: '13:42 · 3 mai',  ticker: 'M',    side: 'BUY',  type: 'LIMIT',  tif: 'Zi',  qty: 25,    price: 18.80,  status: 'filled',    venue: 'BVB Main', fee: 1.41, fillTime: '13:43:11' },
+    { id: 'OR-2728',  time: '15:33 · 2 mai',  ticker: 'H2O',  side: 'BUY',  type: 'LIMIT',  tif: 'GTD', qty: 100,   price: 11.95,  status: 'filled',    venue: 'BVB Main', fee: 3.59, fillTime: '15:33:48' },
+  ];
+
+  let currentStatus = 'all';
+  let currentSide = 'all';
+  let searchQuery = '';
+  let sortBy = 'time', sortDir = 'desc';
+  let expandedId = null;
+
+  function getFiltered() {
+    return orders.filter(o => {
+      if (currentStatus !== 'all' && o.status !== currentStatus) return false;
+      if (currentSide !== 'all' && o.side !== currentSide) return false;
+      if (searchQuery) {
+        const q = searchQuery.toLowerCase();
+        if (!o.ticker.toLowerCase().includes(q) && !o.id.toLowerCase().includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderOrders() {
+    const filtered = getFiltered();
+    filtered.sort((a, b) => {
+      let av = a[sortBy], bv = b[sortBy];
+      if (sortBy === 'total') { av = a.qty * a.price; bv = b.qty * b.price; }
+      if (typeof av === 'string') return sortDir === 'asc' ? av.localeCompare(bv) : bv.localeCompare(av);
+      return sortDir === 'asc' ? av - bv : bv - av;
+    });
+
+    const body = document.getElementById('ordersBody');
+    if (filtered.length === 0) {
+      body.innerHTML = '<tr><td colspan="9"><div class="empty"><h3>Niciun ordin în această categorie.</h3><p>Schimbă filtrele sau plasează un ordin nou din tichet.</p></div></td></tr>';
+      return;
+    }
+
+    let html = '';
+    filtered.forEach(o => {
+      const total = o.qty * o.price;
+      const dec = o.price < 5 ? 3 : 2;
+      html += '<tr class="clickable" data-id="' + o.id + '">' +
+        '<td>' + o.time + '</td>' +
+        '<td class="ticker">' + o.ticker + '</td>' +
+        '<td class="side ' + o.side.toLowerCase() + '"><span class="badge">' + (o.side === 'BUY' ? 'Buy' : 'Sell') + '</span></td>' +
+        '<td>' + o.type + ' · ' + o.tif + '</td>' +
+        '<td class="num">' + fmt(o.qty, 0) + '</td>' +
+        '<td class="num">' + fmt(o.price, dec) + '</td>' +
+        '<td class="num">' + fmt(total, 2) + '</td>' +
+        '<td class="status"><span class="pill ' + o.status + '">' + statusLabel(o.status) + '</span></td>' +
+        '<td><span class="ticker" style="font-size:11px;color:var(--ink-3);">' + o.id + '</span></td>' +
+      '</tr>';
+      if (expandedId === o.id) {
+        html += renderExpand(o);
+      }
+    });
+
+    body.innerHTML = html;
+
+    document.querySelectorAll('#ordersTable th[data-sort]').forEach(th => {
+      th.classList.remove('sort-asc', 'sort-desc');
+      if (th.dataset.sort === sortBy) th.classList.add(sortDir === 'asc' ? 'sort-asc' : 'sort-desc');
+    });
+
+    body.querySelectorAll('tr.clickable').forEach(tr => {
+      tr.addEventListener('click', () => {
+        const id = tr.dataset.id;
+        expandedId = expandedId === id ? null : id;
+        renderOrders();
+      });
+    });
+
+    body.querySelectorAll('button[data-act]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const act = btn.dataset.act;
+        const id = btn.dataset.id;
+        if (act === 'cancel') {
+          const ord = orders.find(x => x.id === id);
+          if (ord) { ord.status = 'cancelled'; expandedId = null; renderOrders(); updateCounts(); showToast('Ordin ' + id + ' anulat.', 'Ordine'); }
+        } else if (act === 'modify') {
+          showToast('Modificare ordin pe Premium.', 'Tier necesar', true);
+        }
+      });
+    });
+
+    // pagination range
+    document.getElementById('pageRange').textContent = '1–' + filtered.length;
+    document.getElementById('pageTotal').textContent = orders.length;
+  }
+
+  function statusLabel(s) {
+    return { filled: 'Executat', pending: 'În piață', cancelled: 'Anulat' }[s] || s;
+  }
+
+  function renderExpand(o) {
+    const total = o.qty * o.price;
+    const net = o.side === 'BUY' ? total + o.fee : total - o.fee;
+    const dec = o.price < 5 ? 3 : 2;
+    let timeline = '';
+    if (o.status === 'filled') {
+      timeline = '<li><span class="status-dot"></span><span>Trimis la GoldRing · acceptat</span><time>' + o.time + '</time></li>' +
+                 '<li><span class="status-dot"></span><span>Rutat la BVB Main</span><time>' + o.time.split('·')[0] + '+1s</time></li>' +
+                 '<li><span class="status-dot"></span><span>Executat integral · ' + fmt(o.qty, 0) + ' acțiuni</span><time>' + o.fillTime + '</time></li>' +
+                 '<li><span class="status-dot"></span><span>Decontat T+2 · alocat în portofoliu</span><time>auto</time></li>';
+    } else if (o.status === 'pending') {
+      timeline = '<li><span class="status-dot"></span><span>Trimis la GoldRing · acceptat</span><time>' + o.time + '</time></li>' +
+                 '<li><span class="status-dot"></span><span>În carnetul de ordine BVB Main</span><time>' + o.time.split('·')[0] + '+1s</time></li>' +
+                 '<li class="pending"><span class="status-dot"></span><span>Așteaptă matching · 0 / ' + fmt(o.qty, 0) + ' executate</span><time>—</time></li>';
+    } else {
+      timeline = '<li><span class="status-dot"></span><span>Trimis la GoldRing · acceptat</span><time>' + o.time + '</time></li>' +
+                 '<li class="cancelled"><span class="status-dot"></span><span>Anulat de utilizator</span><time>' + o.time.split('·')[0] + '+8m</time></li>';
+    }
+
+    let actions = '';
+    if (o.status === 'pending') {
+      actions = '<button class="btn btn--sm" data-act="modify" data-id="' + o.id + '">Modifică</button>' +
+                '<button class="btn btn--sm btn--persimmon" data-act="cancel" data-id="' + o.id + '">Anulează ordinul</button>';
+    } else {
+      actions = '<a href="dashboard-editorial.html" class="btn btn--sm">Plasează ordin similar</a>';
+    }
+
+    return '<tr class="expand-row"><td colspan="9"><div class="expand-content">' +
+      '<div class="field-pair"><span class="l">ID intern</span><span class="v">' + o.id + '</span></div>' +
+      '<div class="field-pair"><span class="l">GoldRing ref</span><span class="v">GR-' + o.id.replace('OR-', '') + '08</span></div>' +
+      '<div class="field-pair"><span class="l">Venue</span><span class="v">' + o.venue + '</span></div>' +
+      '<div class="field-pair"><span class="l">Volum brut</span><span class="v serif">' + fmt(total, 2) + ' RON</span></div>' +
+      '<div class="field-pair"><span class="l">Comision</span><span class="v">' + fmt(o.fee, 2) + ' RON</span></div>' +
+      '<div class="field-pair"><span class="l">Net</span><span class="v serif">' + fmt(net, 2) + ' RON</span></div>' +
+      '<div class="timeline"><h4>Cronologie execuție</h4><ul>' + timeline + '</ul></div>' +
+      '<div class="actions">' + actions + '</div>' +
+    '</div></td></tr>';
+  }
+
+  function updateCounts() {
+    document.getElementById('cAll').textContent = orders.length;
+    document.getElementById('cPending').textContent = orders.filter(o => o.status === 'pending').length;
+    document.getElementById('cFilled').textContent = orders.filter(o => o.status === 'filled').length;
+    document.getElementById('cCancelled').textContent = orders.filter(o => o.status === 'cancelled').length;
+  }
+  updateCounts();
+
+  document.querySelectorAll('#statusTabs button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#statusTabs button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      currentStatus = b.dataset.status;
+      expandedId = null;
+      renderOrders();
+    });
+  });
+  document.querySelectorAll('#ordersTable th[data-sort]').forEach(th => {
+    th.addEventListener('click', () => {
+      const k = th.dataset.sort;
+      if (sortBy === k) sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+      else { sortBy = k; sortDir = 'desc'; }
+      renderOrders();
+    });
+  });
+  document.getElementById('searchOrder').addEventListener('input', (e) => {
+    searchQuery = e.target.value;
+    renderOrders();
+  });
+  document.getElementById('filterSide').addEventListener('change', (e) => {
+    currentSide = e.target.value;
+    renderOrders();
+  });
+  document.getElementById('filterDate').addEventListener('change', () => {
+    showToast('Filtrul de dată e demonstrativ aici.', 'Info');
+  });
+
+  // last update stamp
+  function stamp() {
+    document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString('ro-RO', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  }
+  stamp();
+  setInterval(stamp, 1000);
+
+  renderOrders();
+})();
+</script>
+</body>
+</html>

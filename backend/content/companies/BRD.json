@@ -1,0 +1,14 @@
+{
+  "ticker": "BRD",
+  "name": "BRD - Groupe Société Générale",
+  "sector": "Financiar",
+  "industry": "Banking",
+  "founded_year": 1923,
+  "headquarters": "București",
+  "employees": 7300,
+  "description": "BRD - Groupe Société Générale este a doua cea mai mare bancă din România după active, cu o rețea de peste 700 de sucursale și agenții. Fondul principal acționar este grupul francez Société Générale, cu o participație de aproximativ 60%.\n\nBanca oferă o gamă completă de servicii financiare pentru retail, IMM-uri și corporate, incluzând credite, depozite, carduri și servicii de investiții. BRD este listată la BVB și face parte din indicii BET și BET-BK, fiind una dintre cele mai tranzacționate acțiuni de pe piața românească.",
+  "market_cap": 8900000000,
+  "shares_outstanding": 696901518,
+  "website": "https://www.brd.ro",
+  "bvb_profile_url": "https://www.bvb.ro/FinancialInstruments/Details/FinancialInstrumentsDetails.aspx?s=BRD"
+}

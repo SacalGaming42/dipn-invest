@@ -1,0 +1,14 @@
+{
+  "ticker": "FP",
+  "name": "Fondul Proprietatea",
+  "sector": "Financiar",
+  "industry": "Closed-End Fund",
+  "founded_year": 2005,
+  "headquarters": "București",
+  "employees": 12,
+  "description": "Fondul Proprietatea este un fond de investiții închis listat la Bursa de Valori București și la London Stock Exchange (GDR). Fondul a fost creat de statul român pentru a compensa persoanele ale căror proprietăți au fost naționalizate în perioada comunistă.\n\nPortofoliul fondului include participații în companii de utilități și energie din România, precum Hidroelectrica, OMV Petrom, E.ON și Engie. Managerul de fond este Franklin Templeton Investments.",
+  "market_cap": 4800000000,
+  "shares_outstanding": 2611736648,
+  "website": "https://www.fondulproprietatea.ro",
+  "bvb_profile_url": "https://www.bvb.ro/FinancialInstruments/Details/FinancialInstrumentsDetails.aspx?s=FP"
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "question": "Ce este un ETF (Exchange-Traded Fund)?",
+    "options": [
+      "O obligațiune emisă de stat",
+      "Un fond de investiții listat la bursă, care urmărește de obicei un indice sau un coș de active",
+      "Un depozit bancar cu randament fix",
+      "O acțiune individuală a unei companii"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 2,
+    "question": "Care e principalul avantaj al unui ETF pentru investitorul retail?",
+    "options": [
+      "Garantează randamente pozitive",
+      "Diversificare instantă într-un coș larg de active cu un singur instrument și comisioane reduse",
+      "Plătește dividende mai mari decât orice acțiune",
+      "Este scutit de impozit"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 3,
+    "question": "Ce înseamnă „expense ratio\" (TER) la un ETF?",
+    "options": [
+      "Cota de impozit la dividend",
+      "Comisionul anual de administrare exprimat ca procent din active (de ex: 0,30%)",
+      "Numărul de acțiuni din portofoliu",
+      "Randamentul dividendului anual"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 4,
+    "question": "ETF-ul TVBETETF listat la BVB urmărește:",
+    "options": [
+      "Indicele S&P 500 american",
+      "Indicele BET (cele mai lichide companii românești)",
+      "Doar acțiuni din sectorul bancar românesc",
+      "Coșul de obligațiuni de stat"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 5,
+    "question": "Care e diferența principală între un ETF și un fond mutual tradițional?",
+    "options": [
+      "ETF-ul nu plătește dividende",
+      "ETF-ul se tranzacționează la bursă pe parcursul zilei la prețuri ce variază; fondul mutual se cumpără/răscumpără la NAV-ul de la sfârșitul zilei",
+      "ETF-ul este mai scump decât fondul mutual",
+      "ETF-ul nu poate fi vândut decât după 5 ani"
+    ],
+    "correct": 1
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "question": "Ce înseamnă acronimul BVB?",
+    "options": [
+      "Bursa de Valori București",
+      "Banca Vânzărilor București",
+      "Bursa Valutară Bancară",
+      "Banca de Valori București"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 2,
+    "question": "Care este principala funcție a bursei de valori?",
+    "options": [
+      "Acordarea de credite persoanelor fizice",
+      "Facilitarea tranzacționării valorilor mobiliare între cumpărători și vânzători",
+      "Emiterea monedei naționale",
+      "Supravegherea băncilor comerciale"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 3,
+    "question": "Ce reprezintă o acțiune?",
+    "options": [
+      "Un împrumut acordat unei companii",
+      "O cotă parte din proprietatea unei companii",
+      "Un depozit bancar garantat de stat",
+      "O poliță de asigurare"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 4,
+    "question": "Ce înseamnă indicele BET?",
+    "options": [
+      "Bucharest Exchange Trading — urmărește evoluția celor mai lichide 20 de companii de la BVB",
+      "Bucharest Economic Tracker — urmărește PIB-ul României",
+      "Banking Exchange Total — urmărește sectorul bancar",
+      "Bucharest Equity Trust — urmărește fondurile de investiții"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 5,
+    "question": "Ce este un broker de valori mobiliare?",
+    "options": [
+      "Un angajat al BVB care aprobă tranzacțiile",
+      "O instituție autorizată de ASF care intermediază ordinele de cumpărare/vânzare",
+      "Un analist financiar care recomandă acțiuni",
+      "Un administrator de fond de pensii"
+    ],
+    "correct": 1
+  }
+]

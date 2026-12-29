@@ -1,0 +1,14 @@
+{
+  "ticker": "SNN",
+  "name": "Nuclearelectrica",
+  "sector": "Energie",
+  "industry": "Energie Nucleară",
+  "founded_year": 1998,
+  "headquarters": "București",
+  "employees": 3400,
+  "description": "Nuclearelectrica este singurul producător de energie nucleară din România, operând centrala nucleară de la Cernavodă cu două unități CANDU-6. Centrala asigură aproximativ 18-20% din consumul național de electricitate, cu un profil de emisii de carbon extrem de redus.\n\nStatul român deține aproximativ 82% din acțiunile companiei. Nuclearelectrica pregătește un proiect major de extindere prin construcția a două noi unități (3 și 4) la Cernavodă, proiect de referință în tranziția energetică a României și a regiunii. Compania colaborează cu parteneri americani, canadieni și europeni pentru finanțarea și implementarea extinderii.",
+  "market_cap": 9600000000,
+  "shares_outstanding": 330000000,
+  "website": "https://www.nuclearelectrica.ro",
+  "bvb_profile_url": "https://www.bvb.ro/FinancialInstruments/Details/FinancialInstrumentsDetails.aspx?s=SNN"
+}

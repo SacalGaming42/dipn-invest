@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "question": "Ce este un dividend?",
+    "options": [
+      "O taxă plătită de acționari companiei",
+      "O parte din profitul companiei distribuită acționarilor",
+      "Un cost de tranzacționare la BVB",
+      "Un împrumut acordat companiei de către acționari"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 2,
+    "question": "Ce înseamnă data ex-dividend?",
+    "options": [
+      "Data la care dividendul este plătit efectiv în cont",
+      "Ultima zi în care trebuie să deții acțiunea pentru a primi dividendul",
+      "Prima zi în care acțiunea se tranzacționează fără dreptul la dividend",
+      "Data la care AGA aprobă plata dividendului"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 3,
+    "question": "Cum se calculează dividend yield (randamentul dividendului)?",
+    "options": [
+      "Dividend per acțiune ÷ preț curent × 100",
+      "Profit net ÷ număr acțiuni",
+      "Preț curent − preț de cumpărare",
+      "Dividend × număr acțiuni deținute"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 4,
+    "question": "În România, ce procent de impozit se reține la sursă pe dividende în 2026?",
+    "options": [
+      "5%",
+      "8%",
+      "10%",
+      "16%"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 5,
+    "question": "Care e diferența între dividend yield și dividend payout ratio?",
+    "options": [
+      "Sunt sinonime, nu există nicio diferență",
+      "Yield = dividend / preț acțiune; Payout = dividend / profit net",
+      "Yield se aplică doar la ETF-uri, Payout doar la acțiuni",
+      "Yield e calculat în RON, Payout în EUR"
+    ],
+    "correct": 1
+  }
+]

@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alerte · DIPN Invest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/dipn.css">
+<style>
+.layout-2col {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Create form */
+.create-form {
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  position: sticky;
+  top: 110px;
+}
+.create-form-head {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--paper-2);
+}
+.create-form-head .kicker {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--persimmon);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 4px;
+}
+.create-form-head h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+.create-form-head h2 em { font-style: italic; color: var(--emerald); font-weight: 400; }
+
+.create-form-body {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dir-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--hairline-2);
+}
+.dir-toggle button {
+  padding: 10px 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 150ms ease, color 150ms ease;
+}
+.dir-toggle button:first-child { border-right: 1px solid var(--hairline-2); }
+.dir-toggle button.active.up { background: var(--gain); color: var(--paper); }
+.dir-toggle button.active.dn { background: var(--loss); color: var(--paper); }
+.dir-toggle button:hover:not(.active) { background: var(--paper-2); color: var(--ink); }
+.dir-toggle button svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2; fill: none; }
+
+.channel-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hairline);
+  align-items: center;
+  font-size: 12px;
+}
+.channel-row:last-child { border-bottom: none; }
+.channel-row .head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.channel-row .desc {
+  font-size: 11px;
+  color: var(--ink-4);
+  margin-top: 2px;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-weight: 400;
+  font-family: var(--sans);
+}
+.channel-row .icon-box {
+  width: 24px; height: 24px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--paper-3);
+  flex-shrink: 0;
+}
+.channel-row .icon-box svg {
+  width: 14px; height: 14px;
+  stroke: var(--ink); stroke-width: 1.7; fill: none;
+}
+
+.preview {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 16px;
+  font-family: var(--serif);
+  font-size: 14px;
+  line-height: 1.4;
+  border-left: 4px solid var(--persimmon);
+}
+.preview .l {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(245,241,232,0.6);
+  margin-bottom: 6px;
+}
+.preview .b strong { color: var(--paper); font-weight: 700; }
+.preview .b em { color: var(--persimmon); font-style: italic; font-weight: 600; }
+
+/* Alerts list */
+.alerts-block {
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  margin-bottom: 24px;
+}
+.alerts-block-head {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.alerts-block-head h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+.alerts-block-head h3 em { font-style: italic; color: var(--emerald); font-weight: 400; }
+.alerts-block-head .kicker {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.alert-card {
+  display: grid;
+  grid-template-columns: 80px 1fr auto auto;
+  gap: 16px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--hairline);
+  align-items: center;
+  transition: background 120ms ease;
+}
+.alert-card:last-child { border-bottom: none; }
+.alert-card:hover { background: var(--paper-2); }
+.alert-card .ticker-block {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+.alert-card .ticker-block small {
+  display: block;
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 10px;
+  color: var(--ink-4);
+  margin-top: 2px;
+  letter-spacing: 0;
+}
+.alert-card .desc {
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+}
+.alert-card .desc strong {
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+.alert-card .desc strong.gain { color: var(--gain); }
+.alert-card .desc strong.loss { color: var(--loss); }
+.alert-card .desc small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  font-weight: 600;
+  margin-top: 4px;
+}
+.alert-card .meta {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  text-align: right;
+  font-weight: 500;
+}
+.alert-card .meta time {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink-3);
+}
+.alert-card .controls {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.alert-card .controls button {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--hairline-2);
+  background: var(--paper);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 150ms ease, color 150ms ease;
+}
+.alert-card .controls button:hover { background: var(--ink); color: var(--paper); }
+.alert-card .controls button.rm:hover { background: var(--loss); border-color: var(--loss); }
+.alert-card .controls button svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.alert-card.triggered {
+  background: linear-gradient(90deg, var(--persimmon) 0 4px, var(--paper) 4px);
+  background-color: var(--paper);
+}
+.alert-card.triggered .desc strong { background: var(--gain-tint); padding: 0 4px; }
+
+@media (max-width: 1180px) {
+  .layout-2col { grid-template-columns: 1fr; }
+  .create-form { position: static; }
+}
+@media (max-width: 720px) {
+  .alert-card { grid-template-columns: 1fr; gap: 8px; }
+  .alert-card .meta { text-align: left; }
+  .alert-card .controls { justify-content: flex-end; }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-top">
+    <a href="dashboard-editorial.html" class="brand"><span>DIPN</span><span class="amp">&amp;</span><span>Invest</span> <span class="vol">Vol I · 05</span></a>
+    <div class="tape"><div class="tape-track" id="tapeTrack"></div></div>
+    <div class="masthead-tools">
+      <button class="tool-btn"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+      <div class="notif-wrap">
+        <button class="tool-btn" id="notifBtn"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="badge" id="notifBadge">3</span></button>
+        <div class="notif-dropdown" id="notifDropdown">
+          <header><span>Notificări</span><a href="#" id="markAllRead">Marchează tot</a></header>
+          <div class="notif-item"><div class="dot"></div><div class="body"><strong>Alertă TLV declanșată</strong><span>Banca Transilvania a depășit pragul de 28,00 RON.</span></div><time>2m</time></div>
+          <div class="notif-item"><div class="dot"></div><div class="body"><strong>Alertă H2O activă</strong><span>Hidroelectrica se apropie de pragul setat.</span></div><time>14m</time></div>
+          <div class="notif-item"><div class="dot"></div><div class="body"><strong>Alertă FP off</strong><span>Ai dezactivat manual alerta de la FP.</span></div><time>1h</time></div>
+        </div>
+      </div>
+      <button class="user-chip"><span class="avatar">A</span><span><span class="name">Andra M.</span><br><span class="tier">Free · 02</span></span></button>
+    </div>
+  </div>
+  <nav class="subnav">
+    <ul>
+      <li><a href="dashboard-editorial.html">Acasă</a></li>
+      <li><a href="portfolio.html">Piață</a></li>
+      <li><a href="portfolio.html">Portofoliu</a></li>
+      <li><a href="watchlist.html">Watchlist</a></li>
+      <li><a href="orders.html">Ordine</a></li>
+      <li><a href="alerts.html" class="active">Alerte</a></li>
+      <li><a href="education.html">Educație</a></li>
+    </ul>
+    <div class="right">
+      <span><span class="live-dot"></span> Sesiune BVB · <strong id="liveClock">—</strong></span>
+      <span>Date · <strong>delayed 15min</strong></span>
+    </div>
+  </nav>
+</header>
+
+<div class="shell">
+  <aside class="sidebar">
+    <h6>Investitor</h6>
+    <ul>
+      <li><a href="dashboard-editorial.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Cabinetul meu</a></li>
+      <li><a href="portfolio.html"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="3" y1="13" x2="21" y2="13"/></svg>Portofoliu<span class="count">5</span></a></li>
+      <li><a href="watchlist.html"><svg viewBox="0 0 24 24"><path d="M12 2v3"/><path d="M12 19v3"/><circle cx="12" cy="12" r="9"/><path d="M3 12h3"/><path d="M18 12h3"/></svg>Watchlist<span class="count">8</span></a></li>
+      <li><a href="orders.html"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Ordine<span class="count">2</span></a></li>
+      <li><a href="alerts.html" class="active"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Alerte<span class="count">4</span></a></li>
+    </ul>
+    <h6>Învățare</h6>
+    <ul>
+      <li><a href="education.html"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Cursuri</a></li>
+      <li><a href="paper-trading.html"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Paper trading</a></li>
+      <li><a href="glossary.html"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v13H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v13h10z"/></svg>Glosar BVB</a></li>
+    </ul>
+    <div class="tier-card">
+      <div class="tag">Free · alerte de bază</div>
+      <h4>Alerte avansate</h4>
+      <p>Pe Premium: alerte pe volum, breakout, RSI, MACD și webhooks.</p>
+      <button onclick="showToast('Te ducem spre upgrade…', 'Premium')">Upgrade · 39 RON</button>
+    </div>
+    <div class="colophon">v0.4.0 · build 2026.05.09<br>Status: piață deschisă</div>
+  </aside>
+
+  <main class="main">
+
+    <div class="crumb">
+      <span class="left">Alerte · Pagina B4</span>
+      <span>4 active · 1 declanșată azi</span>
+    </div>
+
+    <div class="page-title">
+      <div>
+        <div class="kicker">Capitolul I · Notificări de piață</div>
+        <h1>Lasă piața să te <em>strige.</em></h1>
+        <p class="lede">Setezi praguri, alegi canalul, primești notificări fără spam. Fiecare alertă declanșată rămâne în istoric — verificabil, dezactivabil, refolosibil.</p>
+      </div>
+      <div class="meta">Cota lunară · Free<br><strong>4 / 5 alerte</strong></div>
+    </div>
+
+    <!-- Status tabs -->
+    <div class="toggle-group" id="statusTabs" style="margin-bottom: 24px;">
+      <button class="active" data-status="active">Active <span class="pill-count" id="cActive">0</span></button>
+      <button data-status="triggered">Declanșate <span class="pill-count" id="cTriggered">0</span></button>
+      <button data-status="off">Dezactivate <span class="pill-count" id="cOff">0</span></button>
+    </div>
+
+    <div class="layout-2col">
+      <!-- Create form -->
+      <aside class="create-form">
+        <div class="create-form-head">
+          <span class="kicker">Capitolul II · Nouă</span>
+          <h2>Adaugă o <em>alertă</em></h2>
+        </div>
+        <form class="create-form-body" onsubmit="event.preventDefault(); saveAlert();">
+          <div class="field">
+            <label>Ticker</label>
+            <select id="newSym">
+              <option>TLV</option><option>EL</option><option>H2O</option><option>SNP</option><option>FP</option>
+              <option>DIGI</option><option>BRD</option><option>M</option><option>TGN</option><option>TEL</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Direcție</label>
+            <div class="dir-toggle" id="dirToggle">
+              <button type="button" class="active up" data-dir="above">
+                <svg viewBox="0 0 24 24"><polyline points="6 14 12 8 18 14"/></svg> Peste prag
+              </button>
+              <button type="button" class="dn" data-dir="below">
+                <svg viewBox="0 0 24 24"><polyline points="6 10 12 16 18 10"/></svg> Sub prag
+              </button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Prag <span class="hint">RON</span></label>
+            <input type="number" id="newPrice" step="0.01" placeholder="ex. 30,00" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label>Notă <span class="hint">opțional</span></label>
+            <input type="text" id="newNote" placeholder="ex. Aproape de breakout">
+          </div>
+
+          <div style="border: 1px solid var(--hairline); padding: 12px 14px; background: var(--paper-2);">
+            <div class="channel-row">
+              <div>
+                <div class="head"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span> Push</div>
+                <span class="desc">Pe telefon, instant</span>
+              </div>
+              <div class="switch on" data-ch="push" role="switch" aria-checked="true"></div>
+            </div>
+            <div class="channel-row">
+              <div>
+                <div class="head"><span class="icon-box"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span> Email</div>
+                <span class="desc">la investor@example.com</span>
+              </div>
+              <div class="switch on" data-ch="email" role="switch" aria-checked="true"></div>
+            </div>
+            <div class="channel-row">
+              <div>
+                <div class="head"><span class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span> În aplicație</div>
+                <span class="desc">Banner în Cabinet</span>
+              </div>
+              <div class="switch on" data-ch="inapp" role="switch" aria-checked="true"></div>
+            </div>
+          </div>
+
+          <div class="preview">
+            <span class="l">Cum va arăta</span>
+            <div class="b" id="alertPreview">
+              Notifică-mă când <strong>TLV</strong> <em>depășește</em> <strong>—</strong> RON.
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn--emerald btn--lg" style="justify-content:center;">Salvează alerta</button>
+        </form>
+      </aside>
+
+      <!-- Alerts list -->
+      <div>
+        <div class="alerts-block" id="alertsContainer"></div>
+
+        <div class="alerts-block">
+          <div class="alerts-block-head">
+            <div>
+              <span class="kicker">Capitolul IV · Istoric</span>
+              <h3>Declanșate <em>recent</em></h3>
+            </div>
+          </div>
+          <div class="alert-card triggered">
+            <div class="ticker-block">TLV<small>Banca Transilvania</small></div>
+            <div class="desc">Prețul a depășit <strong class="gain">28,00 RON</strong> · cotație curentă <strong>28,40</strong> <small>+1,21% azi</small></div>
+            <div class="meta">9 mai · 14:18<time>acum 4 minute</time></div>
+            <div class="controls">
+              <a href="dashboard-editorial.html" class="btn btn--sm">Tichet</a>
+            </div>
+          </div>
+          <div class="alert-card triggered">
+            <div class="ticker-block">H2O<small>Hidroelectrica</small></div>
+            <div class="desc">Prețul a depășit <strong class="gain">12,00 RON</strong> · cotație curentă <strong>12,15</strong> <small>+0,49% azi</small></div>
+            <div class="meta">9 mai · 09:42<time>acum 5 ore</time></div>
+            <div class="controls">
+              <a href="dashboard-editorial.html" class="btn btn--sm">Tichet</a>
+            </div>
+          </div>
+          <div class="alert-card triggered">
+            <div class="ticker-block">EL<small>Electrica</small></div>
+            <div class="desc">Prețul a depășit <strong class="gain">11,20 RON</strong> · cotație curentă <strong>11,30</strong></div>
+            <div class="meta">8 mai · 13:11<time>ieri</time></div>
+            <div class="controls">
+              <a href="dashboard-editorial.html" class="btn btn--sm">Tichet</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer class="foot">
+  <span>DIPN Invest SRL · Reglementat ASF · Date BVB delayed 15 min pe Free</span>
+  <span>Tipărit digital cu Fraunces &amp; Inter · © 2026</span>
+</footer>
+
+<script src="assets/dipn.js"></script>
+<script>
+(function () {
+  'use strict';
+  const fmt = window.fmtRON;
+
+  let alerts = [
+    { id: 1, sym: 'TLV',  name: 'Banca Transilvania', dir: 'above', price: 30.00, status: 'active', note: 'Aproape de breakout', current: 28.40, ch: { push: true, email: true, inapp: true }, created: '6 mai · 11:08' },
+    { id: 2, sym: 'EL',   name: 'Electrica',           dir: 'above', price: 12.00, status: 'active', note: '', current: 11.30, ch: { push: true, email: false, inapp: true }, created: '5 mai · 14:32' },
+    { id: 3, sym: 'H2O',  name: 'Hidroelectrica',      dir: 'below', price: 11.50, status: 'active', note: 'Stop loss', current: 12.15, ch: { push: true, email: true, inapp: true }, created: '4 mai · 09:48' },
+    { id: 4, sym: 'SNP',  name: 'OMV Petrom',          dir: 'below', price: 0.580, status: 'active', note: '', current: 0.612, ch: { push: false, email: true, inapp: true }, created: '3 mai · 13:22' },
+    { id: 5, sym: 'FP',   name: 'Fondul Proprietatea', dir: 'above', price: 2.20,  status: 'off',    note: '', current: 2.084, ch: { push: false, email: false, inapp: true }, created: '1 mai · 16:11' },
+    { id: 6, sym: 'DIGI', name: 'Digi Communications', dir: 'above', price: 70.00, status: 'off',    note: 'Țintă tehnică', current: 64.80, ch: { push: true, email: true, inapp: true }, created: '28 apr · 10:00' },
+  ];
+
+  let activeStatus = 'active';
+
+  function updateCounts() {
+    document.getElementById('cActive').textContent = alerts.filter(a => a.status === 'active').length;
+    document.getElementById('cTriggered').textContent = 3;
+    document.getElementById('cOff').textContent = alerts.filter(a => a.status === 'off').length;
+  }
+
+  function renderAlerts() {
+    const filtered = alerts.filter(a => a.status === activeStatus);
+    const container = document.getElementById('alertsContainer');
+    const map = { active: 'active', off: 'dezactivate', triggered: 'declanșate' };
+    let html = '<div class="alerts-block-head">' +
+      '<div><span class="kicker">Capitolul III · Toate ' + map[activeStatus] + '</span>' +
+      '<h3>' + filtered.length + ' alerte <em>' + map[activeStatus] + '</em></h3></div></div>';
+
+    if (filtered.length === 0) {
+      html += '<div class="empty"><h3>Nimic aici încă.</h3><p>Folosește formularul din stânga ca să creezi prima alertă.</p></div>';
+    } else {
+      filtered.forEach(a => {
+        const dec = a.price < 5 ? 3 : 2;
+        const word = a.dir === 'above' ? 'depășește' : 'coboară sub';
+        const cls = a.dir === 'above' ? 'gain' : 'loss';
+        const dist = ((a.current - a.price) / a.price) * 100 * (a.dir === 'above' ? 1 : -1);
+        const distLabel = (dist >= 0 ? '+' : '') + dist.toFixed(1) + '% până la prag';
+        const channels = [];
+        if (a.ch.push) channels.push('Push');
+        if (a.ch.email) channels.push('Email');
+        if (a.ch.inapp) channels.push('In-app');
+
+        html += '<div class="alert-card" data-id="' + a.id + '">' +
+          '<div class="ticker-block">' + a.sym + '<small>' + a.name + '</small></div>' +
+          '<div class="desc">Notifică-mă când prețul ' + word + ' <strong class="' + cls + '">' + fmt(a.price, dec) + ' RON</strong>' +
+          (a.note ? ' — ' + a.note : '') +
+          '<small>Curent: ' + fmt(a.current, dec) + ' RON · ' + distLabel + ' · ' + channels.join(' + ') + '</small></div>' +
+          '<div class="meta">Creată<time>' + a.created + '</time></div>' +
+          '<div class="controls">' +
+            '<div class="switch ' + (a.status === 'active' ? 'on' : '') + '" data-toggle="' + a.id + '" role="switch" aria-checked="' + (a.status === 'active') + '"></div>' +
+            '<button class="rm" data-rm="' + a.id + '" title="Șterge"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>' +
+          '</div>' +
+        '</div>';
+      });
+    }
+    container.innerHTML = html;
+
+    container.querySelectorAll('.switch[data-toggle]').forEach(s => {
+      s.addEventListener('click', () => {
+        const id = parseInt(s.dataset.toggle, 10);
+        const a = alerts.find(x => x.id === id);
+        if (!a) return;
+        a.status = a.status === 'active' ? 'off' : 'active';
+        showToast(a.sym + ' · ' + (a.status === 'active' ? 'reactivată' : 'dezactivată'), 'Alerte');
+        renderAlerts(); updateCounts();
+      });
+    });
+    container.querySelectorAll('button[data-rm]').forEach(b => {
+      b.addEventListener('click', () => {
+        const id = parseInt(b.dataset.rm, 10);
+        alerts = alerts.filter(x => x.id !== id);
+        renderAlerts(); updateCounts();
+        showToast('Alertă ștearsă', 'Alerte');
+      });
+    });
+  }
+
+  document.querySelectorAll('#statusTabs button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#statusTabs button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      activeStatus = b.dataset.status;
+      if (activeStatus === 'triggered') {
+        document.getElementById('alertsContainer').innerHTML = '<div class="alerts-block-head"><div><span class="kicker">Capitolul III</span><h3>Vezi <em>istoric</em> mai jos</h3></div></div>' +
+          '<div class="empty"><p>Alertele declanșate apar în secțiunea „Istoric" de mai jos.</p></div>';
+      } else {
+        renderAlerts();
+      }
+    });
+  });
+
+  // Channel switches in form
+  document.querySelectorAll('.channel-row .switch').forEach(s => {
+    s.addEventListener('click', () => {
+      s.classList.toggle('on');
+      s.setAttribute('aria-checked', s.classList.contains('on'));
+    });
+  });
+
+  // Direction toggle
+  let curDir = 'above';
+  document.querySelectorAll('#dirToggle button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#dirToggle button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      curDir = b.dataset.dir;
+      updatePreview();
+    });
+  });
+
+  function updatePreview() {
+    const sym = document.getElementById('newSym').value;
+    const price = parseFloat(document.getElementById('newPrice').value);
+    const dec = price && price < 5 ? 3 : 2;
+    const word = curDir === 'above' ? 'depășește' : 'coboară sub';
+    const priceStr = isFinite(price) ? fmt(price, dec) : '—';
+    document.getElementById('alertPreview').innerHTML =
+      'Notifică-mă când <strong>' + sym + '</strong> <em>' + word + '</em> <strong>' + priceStr + '</strong> RON.';
+  }
+  ['newSym', 'newPrice'].forEach(id => document.getElementById(id).addEventListener('input', updatePreview));
+
+  window.saveAlert = function () {
+    const sym = document.getElementById('newSym').value;
+    const price = parseFloat(document.getElementById('newPrice').value);
+    const note = document.getElementById('newNote').value;
+    if (!price || price <= 0) { showToast('Introdu un prag valid.', 'Eroare', true); return; }
+    const ch = {
+      push: document.querySelector('.channel-row .switch[data-ch="push"]').classList.contains('on'),
+      email: document.querySelector('.channel-row .switch[data-ch="email"]').classList.contains('on'),
+      inapp: document.querySelector('.channel-row .switch[data-ch="inapp"]').classList.contains('on'),
+    };
+    const stockNames = { TLV: 'Banca Transilvania', EL: 'Electrica', H2O: 'Hidroelectrica', SNP: 'OMV Petrom', FP: 'Fondul Proprietatea', DIGI: 'Digi Communications', BRD: 'BRD Groupe SG', M: 'MedLife', TGN: 'Transgaz', TEL: 'Transelectrica' };
+    alerts.unshift({
+      id: Date.now(),
+      sym, name: stockNames[sym] || sym,
+      dir: curDir, price, status: 'active', note,
+      current: price * (0.95 + Math.random() * 0.08),
+      ch,
+      created: 'acum',
+    });
+    document.getElementById('newPrice').value = '';
+    document.getElementById('newNote').value = '';
+    renderAlerts(); updateCounts(); updatePreview();
+    showToast('Alertă pentru ' + sym + ' creată.', 'Alerte');
+  };
+
+  updateCounts();
+  renderAlerts();
+  updatePreview();
+})();
+</script>
+</body>
+</html>

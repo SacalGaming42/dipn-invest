@@ -1,0 +1,14 @@
+{
+  "ticker": "TGN",
+  "name": "Transgaz",
+  "sector": "Energie",
+  "industry": "Utilități Gaze",
+  "founded_year": 2000,
+  "headquarters": "Mediaș",
+  "employees": 4600,
+  "description": "Transgaz este operatorul național al Sistemului Național de Transport al gazelor naturale din România, administrând o rețea de peste 13.000 km de conducte. Compania asigură transportul gazelor naturale de la producători la distribuitori și consumatori industriali mari.\n\nStatul român deține aproximativ 58% din acțiuni prin Ministerul Energiei. Transgaz joacă un rol strategic în securitatea energetică a regiunii, fiind implicată în proiecte de interconectare transfrontalieră, inclusiv conducta BRUA care leagă Bulgaria, România, Ungaria și Austria.",
+  "market_cap": 4200000000,
+  "shares_outstanding": 11773844,
+  "website": "https://www.transgaz.ro",
+  "bvb_profile_url": "https://www.bvb.ro/FinancialInstruments/Details/FinancialInstrumentsDetails.aspx?s=TGN"
+}

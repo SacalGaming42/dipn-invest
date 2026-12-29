@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "question": "Ce este diversificarea portofoliului?",
+    "options": [
+      "Investiția tuturor fondurilor în cea mai performantă acțiune a anului trecut",
+      "Distribuirea investițiilor pe mai multe active pentru a reduce riscul total",
+      "Cumpărarea acelorași acțiuni de mai multe ori pe zi",
+      "Schimbarea brokerului de mai multe ori pe an"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 2,
+    "question": "Ce măsoară indicatorul HHI (Herfindahl-Hirschman Index) în contextul unui portofoliu?",
+    "options": [
+      "Rentabilitatea totală a portofoliului față de depozitele bancare",
+      "Gradul de concentrare a portofoliului — un HHI ridicat semnalează concentrare excesivă",
+      "Numărul total de tranzacții efectuate în ultimul an",
+      "Suma dividendelor primite în ultimul trimestru"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 3,
+    "question": "Un portofoliu cu 10 acțiuni din același sector (ex. bănci) este considerat:",
+    "options": [
+      "Bine diversificat, deoarece are mai multe companii",
+      "Slab diversificat — expunerea la riscul sectorial rămâne ridicată",
+      "Optim pentru orice profil de risc",
+      "Identic cu un portofoliu cu 10 acțiuni din 10 sectoare diferite"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 4,
+    "question": "Ce este rebalansarea portofoliului?",
+    "options": [
+      "Vânzarea tuturor pozițiilor la finalul anului",
+      "Ajustarea periodică a ponderilor activelor pentru a menține alocarea țintă",
+      "Adăugarea de noi bani în portofoliu lunar",
+      "Schimbarea strategiei de investiție în funcție de știri"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 5,
+    "question": "Care este un avantaj al diversificării între clase de active (acțiuni, obligațiuni, ETF-uri)?",
+    "options": [
+      "Garantează randamente pozitive în orice condiții de piață",
+      "Corelația scăzută dintre clase reduce volatilitatea globală a portofoliului",
+      "Elimină complet riscul de piață",
+      "Maximizează randamentele pe termen scurt"
+    ],
+    "correct": 1
+  }
+]

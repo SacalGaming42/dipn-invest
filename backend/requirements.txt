@@ -1,0 +1,52 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+sqlalchemy[asyncio]==2.0.36
+aiomysql==0.2.0
+# Pin PyMySQL exactly — 1.1.0 made `Connection.ping(reconnect)` non-default,
+# which breaks aiomysql 0.2.0 (it calls ping() without args). Without
+# this pin Railway resolves the latest PyMySQL on rebuild and every
+# authenticated request 500s with `TypeError: ping() missing 1
+# required positional argument: 'reconnect'`. Remove when aiomysql
+# ships a release pinned to the new signature.
+PyMySQL==1.0.2
+alembic==1.13.3
+pydantic==2.9.2
+pydantic-settings==2.5.2
+python-jose[cryptography]==3.3.0
+cryptography==43.0.3
+bcrypt==4.2.1
+email-validator==2.2.0
+pyotp==2.9.0
+qrcode[pil]==7.4.2
+redis==5.1.1
+slowapi==0.1.9
+httpx==0.27.2
+yfinance==0.2.66
+python-multipart==0.0.12
+pillow==10.4.0
+pytesseract==0.3.13
+tzdata==2024.2
+google-genai==1.0.0
+aiosmtplib==3.0.1
+stripe==11.4.1
+opentelemetry-sdk==1.27.0
+opentelemetry-exporter-otlp-proto-http==1.27.0
+opentelemetry-instrumentation-fastapi==0.48b0
+opentelemetry-instrumentation-sqlalchemy==0.48b0
+opentelemetry-instrumentation-redis==0.48b0
+opentelemetry-instrumentation-httpx==0.48b0
+boto3==1.35.99
+firebase-admin==6.6.0
+fpdf2==2.8.7
+# Face matching — OpenCvFaceMatcher (YuNet + SFace via opencv DNN).
+# opencv reads the ONNX models through its own dnn module, so onnxruntime is
+# NOT required (dropped — it pulled ~200 MB for nothing).
+# Pre-built wheels exist for Python 3.12 on linux/x86_64.
+# insightface kept commented — still fails to build on Py3.12+numpy2+cython3.
+# If insightface is ever re-enabled it takes priority (see _default_face_matcher).
+# Models are fetched from a pinned opencv_zoo commit and SHA-256-verified at
+# runtime (see kyc_verification.OpenCvFaceMatcher). TODO(#253): bake the .onnx
+# files into the image so Railway's ephemeral FS doesn't re-fetch each boot.
+opencv-python-headless>=4.10.0
+numpy>=1.26.4
+# insightface>=0.7.3  — re-enable when cp312 wheel lands on PyPI (#206)

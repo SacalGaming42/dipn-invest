@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "question": "Ce reprezintă o lumânare (candlestick) verde pe un grafic de acțiuni?",
+    "options": [
+      "Prețul de închidere este mai mare decât prețul de deschidere (zi de creștere)",
+      "Prețul de închidere este mai mic decât prețul de deschidere (zi de scădere)",
+      "Volumul a fost mai mare decât media",
+      "Acțiunea a plătit un dividend în acea zi"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 2,
+    "question": "Ce informații conține o lumânare OHLC?",
+    "options": [
+      "Doar prețul de închidere",
+      "Open, High, Low, Close — prețurile de deschidere, maxim, minim și închidere",
+      "Volumul și valoarea tranzacționată",
+      "Numele tickerului și data"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 3,
+    "question": "Ce sugerează un volum ridicat în ziua unei mișcări mari de preț?",
+    "options": [
+      "Mișcarea este probabil un zgomot statistic",
+      "Există convingere reală în piață în spatele mișcării",
+      "Acțiunea va reveni obligatoriu la prețul anterior",
+      "Bursa are o eroare tehnică"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 4,
+    "question": "Ce este un trend ascendent (uptrend)?",
+    "options": [
+      "O succesiune de maxime și minime tot mai înalte",
+      "Un preț care fluctuează în jurul aceleiași valori",
+      "O singură zi de creștere puternică",
+      "Un preț care depășește pragul de 100 RON"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 5,
+    "question": "La ce folosesc nivelurile de suport și rezistență?",
+    "options": [
+      "Indică prețul exact la care trebuie cumpărată o acțiune",
+      "Sunt zone unde prețul a întâlnit istoric reacții — cumpărători (suport) sau vânzători (rezistență)",
+      "Reprezintă comisionul brokerului",
+      "Marchează plata dividendelor"
+    ],
+    "correct": 1
+  }
+]

@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Trading · DIPN Invest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/dipn.css">
+<style>
+.paper-banner {
+  background: var(--persimmon);
+  color: var(--paper);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border: 1px solid var(--rule);
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+.paper-banner .left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.paper-banner .left .dot {
+  width: 8px;
+  height: 8px;
+  background: var(--paper);
+  animation: pulse 1.6s infinite;
+}
+.paper-banner strong {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+.paper-banner .right {
+  display: flex;
+  gap: 10px;
+}
+
+.paper-totals {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  margin-bottom: 32px;
+}
+.pt-cell {
+  padding: 24px;
+  border-right: 1px solid var(--hairline);
+}
+.pt-cell:last-child { border-right: none; }
+.pt-cell.feature {
+  background: var(--paper-3);
+}
+.pt-cell .l {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.pt-cell .v {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 36px;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-feature-settings: "tnum";
+}
+.pt-cell.feature .v { font-size: 48px; }
+.pt-cell .v small {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--ink-4);
+  font-weight: 500;
+  margin-left: 6px;
+}
+.pt-cell .delta {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+.pt-cell .delta.gain { color: var(--gain); }
+.pt-cell .delta.loss { color: var(--loss); }
+
+/* Comparison chart */
+.compare-chart-wrap { padding: 24px; }
+#compareChart { width: 100%; height: 320px; display: block; cursor: crosshair; }
+#compareChart .grid { stroke: var(--hairline); stroke-width: 1; stroke-dasharray: 2 4; }
+#compareChart .axis-label { font-family: var(--mono); font-size: 10px; fill: var(--ink-4); letter-spacing: 0.08em; }
+#compareChart .baseline { stroke: var(--hairline-2); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.7; fill: none; }
+.legend {
+  display: flex;
+  gap: 24px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.legend .swatch {
+  display: inline-block;
+  width: 18px;
+  height: 3px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+.legend .swatch.paper { background: var(--persimmon); }
+.legend .swatch.real { background: var(--emerald); }
+
+/* Layout */
+.layout-2col {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 24px;
+  margin-bottom: 32px;
+  align-items: start;
+}
+
+/* Quick ticket */
+.quick-ticket {
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  position: sticky;
+  top: 110px;
+}
+.quick-ticket .head {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--persimmon);
+  color: var(--paper);
+}
+.quick-ticket .head .kicker {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(245,241,232,0.85);
+  font-weight: 600;
+  margin-bottom: 4px;
+  display: block;
+}
+.quick-ticket .head h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+.quick-ticket .body {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.quick-ticket .side-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--hairline-2);
+}
+.quick-ticket .side-toggle button {
+  padding: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.quick-ticket .side-toggle button:first-child { border-right: 1px solid var(--hairline-2); }
+.quick-ticket .side-toggle button.active.buy { background: var(--gain); color: var(--paper); }
+.quick-ticket .side-toggle button.active.sell { background: var(--loss); color: var(--paper); }
+.quick-ticket .summary {
+  background: var(--paper-2);
+  padding: 12px;
+  border: 1px solid var(--hairline);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+.quick-ticket .summary .l { color: var(--ink-4); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; }
+.quick-ticket .summary .v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+.quick-ticket .summary .total { font-family: var(--serif); font-size: 20px; font-weight: 600; }
+
+/* Leaderboard */
+.leaderboard {
+  border: 1px solid var(--rule);
+  background: var(--paper);
+}
+.lb-row {
+  display: grid;
+  grid-template-columns: 50px 1fr auto auto;
+  gap: 12px;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--hairline);
+  align-items: center;
+}
+.lb-row:last-child { border-bottom: none; }
+.lb-row.you { background: var(--paper-3); }
+.lb-row .rank {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--ink-4);
+  letter-spacing: -0.02em;
+}
+.lb-row.top1 .rank { color: var(--gold); }
+.lb-row.top2 .rank { color: var(--ink-3); }
+.lb-row.top3 .rank { color: var(--persimmon); }
+.lb-row .name {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 14px;
+}
+.lb-row .name small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-4);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-top: 2px;
+}
+.lb-row .ret {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: right;
+}
+.lb-row .ret.gain { color: var(--gain); }
+.lb-row .ret.loss { color: var(--loss); }
+.lb-row .total {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-4);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+/* Confirmation modal for reset */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(19,17,16,0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 24px;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-left: 6px solid var(--persimmon);
+  max-width: 480px;
+  padding: 32px;
+}
+.modal .kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--persimmon);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.modal h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin-bottom: 12px;
+}
+.modal p {
+  font-family: var(--serif);
+  font-size: 15px;
+  color: var(--ink-3);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+.modal .actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+@media (max-width: 1180px) {
+  .layout-2col { grid-template-columns: 1fr; }
+  .quick-ticket { position: static; }
+  .paper-totals { grid-template-columns: 1fr 1fr; }
+  .pt-cell:nth-child(2) { border-right: none; }
+  .pt-cell:nth-child(1), .pt-cell:nth-child(2) { border-bottom: 1px solid var(--hairline); }
+}
+@media (max-width: 720px) {
+  .paper-totals { grid-template-columns: 1fr; }
+  .pt-cell { border-right: none; border-bottom: 1px solid var(--hairline); }
+  .pt-cell:last-child { border-bottom: none; }
+  .lb-row { grid-template-columns: 40px 1fr auto; }
+  .lb-row .total { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-top">
+    <a href="dashboard-editorial.html" class="brand"><span>DIPN</span><span class="amp">&amp;</span><span>Invest</span> <span class="vol">Vol I · 07</span></a>
+    <div class="tape"><div class="tape-track" id="tapeTrack"></div></div>
+    <div class="masthead-tools">
+      <button class="tool-btn"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+      <div class="notif-wrap">
+        <button class="tool-btn" id="notifBtn"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="badge" id="notifBadge">3</span></button>
+        <div class="notif-dropdown" id="notifDropdown">
+          <header><span>Notificări</span><a href="#" id="markAllRead">Marchează tot</a></header>
+          <div class="notif-item"><div class="dot"></div><div class="body"><strong>Paper · TLV executat</strong><span>50 acțiuni paper @ 28,40 RON.</span></div><time>2m</time></div>
+          <div class="notif-item"><div class="dot"></div><div class="body"><strong>Locul tău în top: 47</strong><span>Ai urcat 12 poziții săptămâna asta.</span></div><time>14m</time></div>
+          <div class="notif-item"><div class="dot"></div><div class="body"><strong>Modul nou disponibil</strong><span>„Diversificare pe BVB" e gata.</span></div><time>1h</time></div>
+        </div>
+      </div>
+      <button class="user-chip"><span class="avatar">A</span><span><span class="name">Andra M.</span><br><span class="tier">Free · 02</span></span></button>
+    </div>
+  </div>
+  <nav class="subnav">
+    <ul>
+      <li><a href="dashboard-editorial.html">Acasă</a></li>
+      <li><a href="portfolio.html">Piață</a></li>
+      <li><a href="portfolio.html">Portofoliu</a></li>
+      <li><a href="watchlist.html">Watchlist</a></li>
+      <li><a href="orders.html">Ordine</a></li>
+      <li><a href="alerts.html">Alerte</a></li>
+      <li><a href="education.html">Educație</a></li>
+    </ul>
+    <div class="right">
+      <span><span class="live-dot"></span> Sesiune BVB · <strong id="liveClock">—</strong></span>
+      <span>Date · <strong>delayed 15min</strong></span>
+    </div>
+  </nav>
+</header>
+
+<div class="shell">
+  <aside class="sidebar">
+    <h6>Investitor</h6>
+    <ul>
+      <li><a href="dashboard-editorial.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Cabinetul meu</a></li>
+      <li><a href="portfolio.html"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="3" y1="13" x2="21" y2="13"/></svg>Portofoliu<span class="count">5</span></a></li>
+      <li><a href="watchlist.html"><svg viewBox="0 0 24 24"><path d="M12 2v3"/><path d="M12 19v3"/><circle cx="12" cy="12" r="9"/><path d="M3 12h3"/><path d="M18 12h3"/></svg>Watchlist<span class="count">8</span></a></li>
+      <li><a href="orders.html"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Ordine<span class="count">2</span></a></li>
+      <li><a href="alerts.html"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Alerte<span class="count">4</span></a></li>
+    </ul>
+    <h6>Învățare</h6>
+    <ul>
+      <li><a href="education.html"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Cursuri</a></li>
+      <li><a href="paper-trading.html" class="active"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Paper trading</a></li>
+      <li><a href="glossary.html"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v13H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v13h10z"/></svg>Glosar BVB</a></li>
+    </ul>
+    <div class="tier-card">
+      <div class="tag">Disponibil pe Free</div>
+      <h4>Paper trading nelimitat</h4>
+      <p>Aceleași date BVB, aceeași execuție simulată — fără riscuri reale.</p>
+      <button onclick="showToast('Te ducem spre upgrade…', 'Premium')">Upgrade · 39 RON</button>
+    </div>
+    <div class="colophon">v0.4.0 · build 2026.05.09<br>Status: piață deschisă</div>
+  </aside>
+
+  <main class="main">
+
+    <div class="crumb">
+      <span class="left">Paper trading · Pagina C2</span>
+      <span>Mod simulare · 100K capital virtual</span>
+    </div>
+
+    <div class="page-title">
+      <div>
+        <div class="kicker">Capitolul I · Antrenament</div>
+        <h1>Exersează <em>fără</em> să pierzi un leu.</h1>
+        <p class="lede">100 000 RON capital virtual, aceleași cotații BVB, aceeași execuție simulată. Spațiul tău de greșeli nedureroase, înainte să trimiți primul ordin real.</p>
+      </div>
+      <div class="meta">Început simulare<br><strong>15 mar 2026</strong></div>
+    </div>
+
+    <!-- Banner -->
+    <div class="paper-banner">
+      <div class="left">
+        <span class="dot"></span>
+        Mod activ: <strong>Paper</strong> · capital virtual
+      </div>
+      <div class="right">
+        <button class="btn btn--ghost btn--sm" onclick="showToast('Vezi setări simulare…', 'Setări')" style="border-color: var(--paper); color: var(--paper);">Setări simulare</button>
+        <button class="btn btn--ghost btn--sm" id="resetBtn" style="border-color: var(--paper); color: var(--paper);">Reset 100K</button>
+      </div>
+    </div>
+
+    <!-- Totals -->
+    <section class="paper-totals">
+      <div class="pt-cell feature">
+        <div class="l">Valoare paper portofoliu</div>
+        <div class="v" id="paperTotal">112 480,30 RON</div>
+        <div class="delta gain">+12,48% all-time · +12 480,30 RON</div>
+      </div>
+      <div class="pt-cell">
+        <div class="l">Capital inițial</div>
+        <div class="v">100 000<small>RON</small></div>
+      </div>
+      <div class="pt-cell">
+        <div class="l">P&amp;L paper</div>
+        <div class="v">+12 480<small>RON</small></div>
+      </div>
+      <div class="pt-cell">
+        <div class="l">Rang comunitate</div>
+        <div class="v">#47<small>din 12K</small></div>
+      </div>
+    </section>
+
+    <!-- Comparison chart -->
+    <section class="section-block">
+      <div class="section-bar">
+        <div>
+          <span class="kicker">Capitolul II · Comparație</span>
+          <h2>Paper vs. <em>real</em>, vs. BET</h2>
+        </div>
+        <div class="toggle-group" id="cmpPeriod">
+          <button data-p="1M">1L</button>
+          <button class="active" data-p="3M">3L</button>
+          <button data-p="6M">6L</button>
+          <button data-p="YTD">YTD</button>
+        </div>
+      </div>
+      <div class="compare-chart-wrap">
+        <svg id="compareChart" viewBox="0 0 800 320" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="legend">
+        <span><span class="swatch paper"></span> Portofoliu paper · +12,48%</span>
+        <span><span class="swatch real"></span> Portofoliu real · +16,30%</span>
+        <span><span class="swatch" style="background: var(--ink-4);"></span> Indice BET · +6,80%</span>
+      </div>
+    </section>
+
+    <div class="layout-2col">
+      <!-- Holdings + Orders -->
+      <div>
+        <section class="section-block">
+          <div class="section-bar">
+            <div>
+              <span class="kicker">Capitolul III · Poziții paper</span>
+              <h2>Ce <em>simulezi</em></h2>
+            </div>
+          </div>
+          <table class="dtable" id="paperHoldings">
+            <thead>
+              <tr>
+                <th>Ticker</th>
+                <th>Companie</th>
+                <th class="num">Cant.</th>
+                <th class="num">Cost mediu</th>
+                <th class="num">Preț</th>
+                <th class="num">P&amp;L</th>
+              </tr>
+            </thead>
+            <tbody id="paperHoldingsBody"></tbody>
+          </table>
+        </section>
+
+        <section class="section-block">
+          <div class="section-bar">
+            <div>
+              <span class="kicker">Capitolul IV · Ordine paper recente</span>
+              <h2>Activitate <em>simulată</em></h2>
+            </div>
+          </div>
+          <div id="paperOrders"></div>
+        </section>
+      </div>
+
+      <!-- Quick ticket -->
+      <aside class="quick-ticket">
+        <div class="head">
+          <span class="kicker">Capitolul V · Tichet paper</span>
+          <h2>Cumpără sau <em>vinde</em></h2>
+        </div>
+        <form class="body" onsubmit="event.preventDefault(); submitPaperOrder();">
+          <div class="side-toggle" id="pSide">
+            <button type="button" class="active buy" data-side="BUY">Cumpără</button>
+            <button type="button" data-side="SELL">Vinde</button>
+          </div>
+          <div class="field">
+            <label>Ticker</label>
+            <select id="pSym">
+              <option>TLV</option><option selected>EL</option><option>H2O</option><option>SNP</option><option>FP</option>
+              <option>DIGI</option><option>BRD</option><option>M</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Cant.</label><input type="number" id="pQty" value="50" min="1"></div>
+            <div class="field"><label>Preț</label><input type="number" id="pPrice" value="11.30" step="0.01"></div>
+          </div>
+          <div class="summary">
+            <span class="l">Volum</span><span class="v" id="pVolume">50 × 11,30</span>
+            <span class="l">Comision est.</span><span class="v" id="pFee">1,69 RON</span>
+            <span class="l">Total</span><span class="v total" id="pTotal">566,69 RON</span>
+          </div>
+          <button class="btn btn--persimmon btn--lg" type="submit" style="justify-content: center;" id="pSubmit">Cumpără EL · paper</button>
+        </form>
+      </aside>
+    </div>
+
+    <!-- Leaderboard -->
+    <section class="section-block">
+      <div class="section-bar">
+        <div>
+          <span class="kicker">Capitolul VI · Comunitate</span>
+          <h2>Top investitori paper · <em>30 zile</em></h2>
+        </div>
+        <div class="toggle-group">
+          <button class="active" onclick="this.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('active'));this.classList.add('active');showToast('Top 30 zile', 'Leaderboard');">30 zile</button>
+          <button onclick="this.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('active'));this.classList.add('active');showToast('Top YTD', 'Leaderboard');">YTD</button>
+          <button onclick="this.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('active'));this.classList.add('active');showToast('Top all-time', 'Leaderboard');">All-time</button>
+        </div>
+      </div>
+      <div class="leaderboard">
+        <div class="lb-row top1"><div class="rank">01</div><div class="name">Mihai T.<small>București · 2 ani activ</small></div><div class="ret gain">+38,4%</div><div class="total">138 412 RON</div></div>
+        <div class="lb-row top2"><div class="rank">02</div><div class="name">Ioana D.<small>Cluj · 11 luni activ</small></div><div class="ret gain">+34,1%</div><div class="total">134 080 RON</div></div>
+        <div class="lb-row top3"><div class="rank">03</div><div class="name">Vlad P.<small>Iași · 1 an activ</small></div><div class="ret gain">+29,8%</div><div class="total">129 770 RON</div></div>
+        <div class="lb-row"><div class="rank">04</div><div class="name">Ana Maria S.<small>Timișoara · 7 luni activ</small></div><div class="ret gain">+27,2%</div><div class="total">127 200 RON</div></div>
+        <div class="lb-row"><div class="rank">05</div><div class="name">Răzvan I.<small>Brașov · 2 ani activ</small></div><div class="ret gain">+25,9%</div><div class="total">125 920 RON</div></div>
+        <div class="lb-row"><div class="rank">…</div><div class="name" style="font-style: italic; color: var(--ink-4);">42 de poziții omise</div><div class="ret"></div><div class="total"></div></div>
+        <div class="lb-row you"><div class="rank">47</div><div class="name">Andra M.<small>Tu · Free · 2 luni activ</small></div><div class="ret gain">+12,5%</div><div class="total">112 480 RON</div></div>
+        <div class="lb-row"><div class="rank">48</div><div class="name">Cristian B.<small>Constanța · 4 luni activ</small></div><div class="ret gain">+12,2%</div><div class="total">112 200 RON</div></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="foot">
+  <span>DIPN Invest SRL · Reglementat ASF · Date BVB delayed 15 min pe Free</span>
+  <span>Tipărit digital cu Fraunces &amp; Inter · © 2026</span>
+</footer>
+
+<!-- Reset modal -->
+<div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="kicker">Atenție · acțiune ireversibilă</div>
+    <h3>Resetezi simularea la 100 000 RON?</h3>
+    <p>Toate pozițiile paper, ordinele recente și performanța de simulare se șterg definitiv. Capitalul virtual revine la 100 000 RON. Această acțiune <strong>nu</strong> afectează portofoliul tău real.</p>
+    <div class="actions">
+      <button class="btn btn--ghost" id="resetCancel">Renunță</button>
+      <button class="btn btn--persimmon" id="resetConfirm">Da, resetează</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/dipn.js"></script>
+<script>
+(function () {
+  'use strict';
+  const fmt = window.fmtRON;
+
+  // ============================================================
+  // PAPER HOLDINGS
+  // ============================================================
+  const paperHoldings = [
+    { ticker: 'TLV',  name: 'Banca Transilvania', qty: 100, avg: 26.10, price: 28.40 },
+    { ticker: 'EL',   name: 'Electrica',           qty: 200, avg: 10.80, price: 11.30 },
+    { ticker: 'H2O',  name: 'Hidroelectrica',      qty: 80,  avg: 11.50, price: 12.15 },
+    { ticker: 'DIGI', name: 'Digi Communications', qty: 30,  avg: 62.00, price: 64.80 },
+  ];
+  function renderPaperHoldings() {
+    const body = document.getElementById('paperHoldingsBody');
+    body.innerHTML = paperHoldings.map(h => {
+      const dec = h.price < 5 ? 3 : 2;
+      const pl = (h.price - h.avg) * h.qty;
+      const cls = pl >= 0 ? 'gain' : 'loss';
+      const sign = pl >= 0 ? '+' : '';
+      const plPct = ((h.price - h.avg) / h.avg) * 100;
+      return '<tr>' +
+        '<td class="ticker">' + h.ticker + '</td>' +
+        '<td class="name">' + h.name + '</td>' +
+        '<td class="num">' + fmt(h.qty, 0) + '</td>' +
+        '<td class="num">' + fmt(h.avg, dec) + '</td>' +
+        '<td class="num">' + fmt(h.price, dec) + '</td>' +
+        '<td class="num ' + cls + '">' + sign + fmt(pl, 2) + ' <span class="pill ' + cls + '">' + sign + plPct.toFixed(2) + '%</span></td>' +
+      '</tr>';
+    }).join('');
+  }
+  renderPaperHoldings();
+
+  // ============================================================
+  // PAPER ORDERS LIST
+  // ============================================================
+  let paperOrders = [
+    { time: '14:21 · 9 mai',  ticker: 'EL',  side: 'BUY',  qty: 50, price: 11.30, status: 'filled' },
+    { time: '11:05 · 9 mai',  ticker: 'TLV', side: 'BUY',  qty: 30, price: 28.40, status: 'filled' },
+    { time: '15:48 · 8 mai',  ticker: 'FP',  side: 'SELL', qty: 200, price: 2.10, status: 'filled' },
+    { time: '10:14 · 8 mai',  ticker: 'H2O', side: 'BUY',  qty: 50, price: 12.10, status: 'filled' },
+    { time: '13:42 · 7 mai',  ticker: 'SNP', side: 'BUY',  qty: 1000, price: 0.610, status: 'cancelled' },
+  ];
+  function renderPaperOrders() {
+    const wrap = document.getElementById('paperOrders');
+    wrap.innerHTML = paperOrders.map(o => {
+      const dec = o.price < 5 ? 3 : 2;
+      const sideCls = o.side === 'BUY' ? 'gain' : 'loss';
+      const sideLabel = o.side === 'BUY' ? 'Buy' : 'Sell';
+      const statCls = o.status === 'filled' ? 'gain' : (o.status === 'cancelled' ? 'neutral' : 'gold');
+      const statLabel = { filled: 'Executat (sim)', cancelled: 'Anulat', pending: 'În piață' }[o.status];
+      return '<div style="padding:14px 22px;border-bottom:1px solid var(--hairline);display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;font-size:13px;">' +
+        '<span class="pill ' + sideCls + '" style="font-size:10px;padding:4px 8px;">' + sideLabel + '</span>' +
+        '<div><strong style="font-family:var(--mono);letter-spacing:0.04em;">' + o.ticker + '</strong> · ' + fmt(o.qty, 0) + ' buc @ ' + fmt(o.price, dec) + ' <small style="display:block;color:var(--ink-3);font-size:11px;">' + o.time + '</small></div>' +
+        '<span class="pill ' + statCls + '">' + statLabel + '</span>' +
+      '</div>';
+    }).join('');
+  }
+  renderPaperOrders();
+
+  // ============================================================
+  // QUICK TICKET
+  // ============================================================
+  const livePrices = { TLV: 28.40, EL: 11.30, H2O: 12.15, SNP: 0.612, FP: 2.084, DIGI: 64.80, BRD: 21.05, M: 18.90 };
+  let pSide = 'BUY';
+  document.querySelectorAll('#pSide button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#pSide button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      pSide = b.dataset.side;
+      document.getElementById('pSubmit').textContent = (pSide === 'BUY' ? 'Cumpără ' : 'Vinde ') + document.getElementById('pSym').value + ' · paper';
+    });
+  });
+  document.getElementById('pSym').addEventListener('change', (e) => {
+    const sym = e.target.value;
+    document.getElementById('pPrice').value = (livePrices[sym] || 1).toFixed(livePrices[sym] < 5 ? 3 : 2);
+    document.getElementById('pSubmit').textContent = (pSide === 'BUY' ? 'Cumpără ' : 'Vinde ') + sym + ' · paper';
+    recalc();
+  });
+  function recalc() {
+    const qty = parseFloat(document.getElementById('pQty').value) || 0;
+    const price = parseFloat(document.getElementById('pPrice').value) || 0;
+    const vol = qty * price;
+    const fee = Math.max(0.99, vol * 0.003);
+    document.getElementById('pVolume').textContent = fmt(qty, 0) + ' × ' + fmt(price, 2);
+    document.getElementById('pFee').textContent = fmt(fee, 2) + ' RON';
+    document.getElementById('pTotal').textContent = fmt(pSide === 'BUY' ? vol + fee : vol - fee, 2) + ' RON';
+  }
+  ['pQty', 'pPrice'].forEach(id => document.getElementById(id).addEventListener('input', recalc));
+  recalc();
+  window.submitPaperOrder = function () {
+    const sym = document.getElementById('pSym').value;
+    const qty = parseFloat(document.getElementById('pQty').value);
+    const price = parseFloat(document.getElementById('pPrice').value);
+    if (!qty || qty <= 0) { showToast('Cantitate invalidă.', 'Eroare', true); return; }
+    paperOrders.unshift({ time: 'acum', ticker: sym, side: pSide, qty, price, status: 'filled' });
+    renderPaperOrders();
+    showToast('[Paper] ' + (pSide === 'BUY' ? 'Cumpărat' : 'Vândut') + ' ' + qty + ' ' + sym + ' la ' + price + ' RON.', 'Ordin paper');
+  };
+
+  // ============================================================
+  // COMPARISON CHART
+  // ============================================================
+  function genSeries(n, start, end, vol) {
+    const out = [];
+    const drift = (end - start) / (n - 1);
+    let v = start;
+    for (let i = 0; i < n; i++) {
+      v = start + drift * i + Math.sin(i * 0.6) * vol * (start * 0.005);
+      out.push(v);
+    }
+    return out;
+  }
+  const seriesByPeriod = {
+    '1M': { paper: genSeries(30, 100, 108, 1.4), real: genSeries(30, 100, 110, 1.0), bet: genSeries(30, 100, 104, 0.6) },
+    '3M': { paper: genSeries(60, 100, 112.5, 2.2), real: genSeries(60, 100, 116.3, 1.6), bet: genSeries(60, 100, 106.8, 1.0) },
+    '6M': { paper: genSeries(90, 100, 110, 3.0), real: genSeries(90, 100, 117, 2.2), bet: genSeries(90, 100, 108, 1.2) },
+    'YTD': { paper: genSeries(120, 100, 112, 3.4), real: genSeries(120, 100, 116, 2.4), bet: genSeries(120, 100, 107, 1.4) },
+  };
+  function renderCmp(period) {
+    const data = seriesByPeriod[period];
+    const W = 800, H = 320, pad = { l: 56, r: 16, t: 20, b: 36 };
+    const all = [...data.paper, ...data.real, ...data.bet];
+    const ymin = Math.min(...all), ymax = Math.max(...all);
+    const yPad = (ymax - ymin) * 0.1 || 1;
+    const yLow = ymin - yPad, yHigh = ymax + yPad;
+    const n = data.paper.length;
+
+    const xS = i => pad.l + (i / (n - 1)) * (W - pad.l - pad.r);
+    const yS = v => H - pad.b - ((v - yLow) / (yHigh - yLow)) * (H - pad.t - pad.b);
+    const path = (arr) => arr.map((v, i) => (i === 0 ? 'M' : 'L') + xS(i).toFixed(1) + ',' + yS(v).toFixed(1)).join(' ');
+
+    let svg = '';
+    for (let i = 0; i <= 4; i++) {
+      const v = yLow + (i / 4) * (yHigh - yLow);
+      const y = yS(v);
+      svg += '<line class="grid" x1="' + pad.l + '" y1="' + y + '" x2="' + (W - pad.r) + '" y2="' + y + '"/>';
+      svg += '<text class="axis-label" x="' + (pad.l - 8) + '" y="' + (y + 4) + '" text-anchor="end">' + v.toFixed(0) + '</text>';
+    }
+    const baseY = yS(100);
+    svg += '<line class="baseline" x1="' + pad.l + '" y1="' + baseY + '" x2="' + (W - pad.r) + '" y2="' + baseY + '"/>';
+    svg += '<text class="axis-label" x="' + (W - pad.r - 4) + '" y="' + (baseY - 4) + '" text-anchor="end" fill="var(--ink-4)">100 = start</text>';
+    svg += '<path d="' + path(data.bet) + '" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-dasharray="3 3" stroke-linecap="round"/>';
+    svg += '<path d="' + path(data.real) + '" fill="none" stroke="var(--emerald)" stroke-width="2" stroke-linecap="round"/>';
+    svg += '<path d="' + path(data.paper) + '" fill="none" stroke="var(--persimmon)" stroke-width="2" stroke-linecap="round"/>';
+    document.getElementById('compareChart').innerHTML = svg;
+  }
+  document.querySelectorAll('#cmpPeriod button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#cmpPeriod button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      renderCmp(b.dataset.p);
+    });
+  });
+  renderCmp('3M');
+
+  // ============================================================
+  // RESET MODAL
+  // ============================================================
+  const modal = document.getElementById('resetModal');
+  document.getElementById('resetBtn').addEventListener('click', () => modal.classList.add('open'));
+  document.getElementById('resetCancel').addEventListener('click', () => modal.classList.remove('open'));
+  document.getElementById('resetConfirm').addEventListener('click', () => {
+    modal.classList.remove('open');
+    paperOrders = [];
+    paperHoldings.length = 0;
+    renderPaperHoldings();
+    renderPaperOrders();
+    document.getElementById('paperTotal').textContent = '100 000,00 RON';
+    showToast('Simulare resetată la 100K capital virtual.', 'Reset');
+  });
+  modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+})();
+</script>
+</body>
+</html>

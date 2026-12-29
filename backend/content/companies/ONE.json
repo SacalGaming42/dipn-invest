@@ -1,0 +1,14 @@
+{
+  "ticker": "ONE",
+  "name": "One United Properties",
+  "sector": "Imobiliare",
+  "industry": "Real Estate Development",
+  "founded_year": 2012,
+  "headquarters": "București",
+  "employees": 320,
+  "description": "One United Properties este cel mai mare developer imobiliar de rezidențial premium și comercial listat la Bursa de Valori București. Compania dezvoltă proiecte mixte de înaltă calitate în București, incluzând complexe rezidențiale, spații de birouri și hoteluri sub brandul One.\n\nÎntemeiată de Victor Căpitanu și Andrei Diaconescu, compania s-a impus prin proiecte emblematice precum One Floreasca City, One Herastrau Park și One Tower. One United Properties a fost inclusă în indicele BET în 2022 și atrage investitori instituționali internaționali datorită creșterii susținute și profitabilității ridicate.",
+  "market_cap": 2200000000,
+  "shares_outstanding": 1418181818,
+  "website": "https://one.ro",
+  "bvb_profile_url": "https://www.bvb.ro/FinancialInstruments/Details/FinancialInstrumentsDetails.aspx?s=ONE"
+}

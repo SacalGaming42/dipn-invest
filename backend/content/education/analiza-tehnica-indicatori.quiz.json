@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "question": "Ce măsoară indicatorul RSI (Relative Strength Index)?",
+    "options": [
+      "Volumul mediu de tranzacționare",
+      "Viteza și amplitudinea schimbărilor de preț, pe o scală 0-100",
+      "Profitul net al companiei",
+      "Numărul de acționari ai unei companii"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 2,
+    "question": "Ce semnal oferă convențional un RSI peste 70?",
+    "options": [
+      "Acțiunea este potențial supra-cumpărată (overbought)",
+      "Acțiunea este potențial supra-vândută (oversold)",
+      "Compania va plăti dividend",
+      "Volumul va scădea săptămâna următoare"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 3,
+    "question": "Ce reprezintă MACD?",
+    "options": [
+      "Moving Average Convergence Divergence — diferența între două medii mobile exponențiale (de obicei EMA12 - EMA26)",
+      "Market Average Capital Distribution",
+      "Maximum Average Closing Date",
+      "Median Annual Cash Dividend"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 4,
+    "question": "Ce e un golden cross?",
+    "options": [
+      "Când prețul atinge un maxim istoric",
+      "Când o medie mobilă scurtă (ex: SMA50) traversează în sus o medie mobilă lungă (ex: SMA200) — semnal bullish",
+      "Când volumul depășește media de 3 ori",
+      "Când compania anunță un split de acțiuni"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 5,
+    "question": "Care e principala limită a indicatorilor tehnici?",
+    "options": [
+      "Sunt prea greu de calculat manual",
+      "Sunt lagging — reflectă mișcări trecute, nu prezic cu certitudine viitorul; funcționează mai bine combinat cu alte tipuri de analiză",
+      "Sunt disponibili doar pentru acțiunile americane",
+      "Sunt interzise de ASF pentru investitori retail"
+    ],
+    "correct": 1
+  }
+]

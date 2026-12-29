@@ -1,0 +1,65 @@
+# DIPN Invest - Development stack
+#
+# Hybrid mode: only stateful services (MariaDB, Redis) run in containers.
+# Backend (FastAPI) and Frontend (Vite) are expected to run on the host
+# for fast iteration. See README.md "Run the stack" for the full flow.
+#
+# Usage:
+#   docker compose up -d         # start mariadb + redis
+#   docker compose ps            # check health
+#   docker compose logs -f       # tail logs
+#   docker compose down          # stop (keeps data volume)
+#   docker compose down -v       # stop + wipe data volume
+
+services:
+  mariadb:
+    # Pinned to the same minor CI uses (.github/workflows/ci.yml) so local
+    # dev doesn't silently jump versions on a floating major tag.
+    image: mariadb:11.4
+    container_name: dipn-mariadb
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:-rootpass}
+      MARIADB_DATABASE: ${DB_NAME:-dipn_invest}
+      MARIADB_USER: ${DB_USER:-dipn}
+      MARIADB_PASSWORD: ${DB_PASSWORD:-change-me}
+    ports:
+      # Loopback-only: don't expose the dev DB to the LAN.
+      - "127.0.0.1:${DB_PORT:-3306}:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  redis:
+    image: redis:7-alpine
+    container_name: dipn-redis
+    restart: unless-stopped
+    ports:
+      # Loopback-only: Redis here runs without auth.
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  mailhog:
+    # Pinned digest-less tag v1.0.1 (upstream is archived — last release 2020;
+    # consider axllent/mailpit as the maintained replacement).
+    image: mailhog/mailhog:v1.0.1
+    container_name: dipn-mailhog
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1025:1025"   # SMTP (backend .env: SMTP_HOST=localhost SMTP_PORT=1025)
+      - "127.0.0.1:8025:8025"   # Web UI — http://localhost:8025
+
+volumes:
+  mariadb_data:
+  redis_data:

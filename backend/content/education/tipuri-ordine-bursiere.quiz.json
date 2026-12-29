@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "question": "Ce este un ordin Market?",
+    "options": [
+      "Un ordin executat imediat la cel mai bun preț disponibil în piață",
+      "Un ordin care se execută doar la un preț specific stabilit de tine",
+      "Un ordin care se anulează automat la închiderea pieței",
+      "Un ordin care necesită aprobare manuală din partea brokerului"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 2,
+    "question": "Care e principalul avantaj al unui ordin Limit?",
+    "options": [
+      "Garantează execuția imediată",
+      "Îți controlează prețul exact la care intri/ieși, dar nu garantează execuția",
+      "Nu se taxează cu comision",
+      "Se execută doar în afara orelor de tranzacționare"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 3,
+    "question": "Pentru ce se folosește un ordin Stop-Loss?",
+    "options": [
+      "Pentru a cumpăra automat când prețul atinge un minim",
+      "Pentru a limita pierderile — vinde automat dacă prețul scade sub un nivel stabilit",
+      "Pentru a opri tranzacționarea acțiunii la BVB",
+      "Pentru a transfera acțiunea către alt broker"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 4,
+    "question": "Ce înseamnă validitatea „GTC\" (Good Till Cancelled) a unui ordin?",
+    "options": [
+      "Ordinul expiră la sfârșitul zilei de tranzacționare",
+      "Ordinul rămâne activ până e executat sau anulat manual",
+      "Ordinul se execută doar dimineața la deschidere",
+      "Ordinul are prioritate maximă în order book"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 5,
+    "question": "Care este principalul risc al unui ordin Market într-o piață volatilă?",
+    "options": [
+      "Comisionul este mai mare",
+      "Prețul real de execuție poate fi mult diferit de cel afișat în momentul plasării (slippage)",
+      "Ordinul se anulează automat",
+      "ASF poate refuza executarea"
+    ],
+    "correct": 1
+  }
+]

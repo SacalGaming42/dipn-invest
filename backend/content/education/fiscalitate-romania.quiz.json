@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "question": "Ce cotă de impozit se aplică în 2026 pe câștigurile din capital realizate prin intermediar autorizat (broker român) pentru deținere de peste un an?",
+    "options": [
+      "1%",
+      "3%",
+      "10%",
+      "16%"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 2,
+    "question": "Pentru deținerea sub un an la același broker, cota de impozit pe câștigurile de capital este:",
+    "options": [
+      "1%",
+      "3%",
+      "10%",
+      "16%"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 3,
+    "question": "Cine reține impozitul la sursă pentru câștigurile realizate prin broker autorizat în România?",
+    "options": [
+      "Investitorul, prin Declarația 200",
+      "Brokerul, automat — fără declarații suplimentare",
+      "Compania emitentă",
+      "BVB-ul direct"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 4,
+    "question": "Cum sunt impozitate dividendele primite de la companii listate la BVB?",
+    "options": [
+      "Sunt scutite de impozit",
+      "Cu 8% impozit reținut la sursă de companie (din 2026)",
+      "Cu 16% impozit, declarat de investitor",
+      "Doar dacă depășesc 10.000 RON anual"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 5,
+    "question": "Trebuie să depui Declarația Unică (D212) dacă tranzacționezi printr-un broker român autorizat care reține impozitul la sursă?",
+    "options": [
+      "Da, obligatoriu în fiecare an, chiar dacă brokerul reține",
+      "Nu — pentru veniturile pe care brokerul le-a impozitat deja la sursă; obligația rămâne pentru CASS dacă depășești pragurile",
+      "Doar dacă ai pierderi nete",
+      "Doar dacă ai mai mult de 100 de tranzacții"
+    ],
+    "correct": 1
+  }
+]

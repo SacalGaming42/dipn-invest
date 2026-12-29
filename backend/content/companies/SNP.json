@@ -1,0 +1,14 @@
+{
+  "ticker": "SNP",
+  "name": "OMV Petrom",
+  "sector": "Energie",
+  "industry": "Oil & Gas",
+  "founded_year": 1991,
+  "headquarters": "București",
+  "employees": 10200,
+  "description": "OMV Petrom este cea mai mare companie de petrol și gaze din România și una dintre cele mai mari din Europa de Sud-Est. Compania desfășoară activități integrate de explorare, producție, rafinare și distribuție a produselor petroliere. Acționarul majoritar este grupul austriac OMV, cu o participație de aproximativ 51%.\n\nPetrom operează rafinăria Petrobrazi lângă Ploiești și rețeaua de benzinării PETROM și OMV în România și în țările vecine. Compania investește activ în tranziția energetică, inclusiv în proiecte de energie regenerabilă și hidrogen verde.",
+  "market_cap": 30500000000,
+  "shares_outstanding": 56644108335,
+  "website": "https://www.omvpetrom.com",
+  "bvb_profile_url": "https://www.bvb.ro/FinancialInstruments/Details/FinancialInstrumentsDetails.aspx?s=SNP"
+}

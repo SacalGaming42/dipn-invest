@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glosar BVB · DIPN Invest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/dipn.css">
+<style>
+.gloss-search {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  padding: 16px 24px;
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+  margin-bottom: 0;
+}
+.gloss-search input {
+  background: var(--paper);
+  border: 1px solid var(--hairline-2);
+  padding: 12px 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+.gloss-search input:focus { border-color: var(--ink); outline: none; }
+
+.alpha-bar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-top: none;
+  background: var(--paper);
+  margin-bottom: 32px;
+  overflow-x: auto;
+}
+.alpha-bar button {
+  flex: 1;
+  min-width: 36px;
+  padding: 14px 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 18px;
+  border-right: 1px solid var(--hairline);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  transition: background 150ms ease, color 150ms ease;
+}
+.alpha-bar button:last-child { border-right: none; }
+.alpha-bar button.disabled {
+  color: var(--hairline-2);
+  cursor: default;
+}
+.alpha-bar button:not(.disabled):hover { background: var(--paper-2); color: var(--persimmon); }
+.alpha-bar button.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.cat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 24px;
+  margin-bottom: 32px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+}
+.chip {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 7px 12px;
+  border: 1px solid var(--hairline-2);
+  background: var(--paper);
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+.chip:hover { background: var(--paper-2); color: var(--ink); }
+.chip.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.chip .ct {
+  margin-left: 6px;
+  background: var(--paper-3);
+  color: var(--ink-3);
+  padding: 1px 6px;
+  font-size: 10px;
+}
+.chip.active .ct { background: var(--persimmon); color: var(--paper); }
+
+/* Term article — newspaper layout */
+.term-article {
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  padding: 0;
+  margin-bottom: 24px;
+}
+.term-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 24px;
+  align-items: end;
+  padding: 24px 32px 18px;
+  border-bottom: 3px double var(--rule);
+}
+.term-head .letter {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 96px;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: var(--persimmon);
+}
+.term-head h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 36px;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.term-head h2 em { font-style: italic; color: var(--emerald); font-weight: 400; }
+.term-head .pron {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-4);
+  letter-spacing: 0.06em;
+  display: block;
+  margin-top: 6px;
+}
+.term-head .term-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  text-align: right;
+}
+.term-head .term-meta strong {
+  display: block;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+  margin-top: 4px;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.term-body {
+  padding: 24px 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+.term-body .col {
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.term-body p { margin-bottom: 12px; }
+.term-body p:first-child::first-letter {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 56px;
+  float: left;
+  line-height: 0.9;
+  margin: 4px 8px 0 0;
+  color: var(--ink);
+}
+.term-body strong { color: var(--ink); }
+.term-body em { color: var(--emerald); font-style: italic; }
+.term-body .example {
+  background: var(--paper-2);
+  border-left: 4px solid var(--persimmon);
+  padding: 14px 18px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14px;
+  margin-top: 10px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.term-body .example::before {
+  content: "EXEMPLU · ";
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--persimmon);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.term-body .formula {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 14px 18px;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  margin-top: 10px;
+}
+.term-body .formula::before {
+  content: "FORMULĂ · ";
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--persimmon);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.term-foot {
+  padding: 16px 32px;
+  border-top: 1px solid var(--hairline);
+  background: var(--paper-2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+.term-foot .see-also {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.term-foot .see-also span:first-child {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--ink-4);
+  font-weight: 600;
+}
+.term-foot .see-also a {
+  background: var(--paper);
+  border: 1px solid var(--hairline-2);
+  padding: 4px 10px;
+  font-weight: 500;
+  transition: background 150ms ease, color 150ms ease;
+  cursor: pointer;
+}
+.term-foot .see-also a:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.term-foot .cat-tag {
+  background: var(--paper-3);
+  padding: 4px 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .term-body { grid-template-columns: 1fr; gap: 16px; }
+  .term-head { grid-template-columns: 1fr; gap: 12px; padding: 20px 22px 14px; }
+  .term-head .letter { font-size: 64px; }
+  .term-head h2 { font-size: 28px; }
+  .term-head .term-meta { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-top">
+    <a href="dashboard-editorial.html" class="brand"><span>DIPN</span><span class="amp">&amp;</span><span>Invest</span> <span class="vol">Vol I · 08</span></a>
+    <div class="tape"><div class="tape-track" id="tapeTrack"></div></div>
+    <div class="masthead-tools">
+      <button class="tool-btn"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+      <div class="notif-wrap">
+        <button class="tool-btn" id="notifBtn"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="badge" id="notifBadge">3</span></button>
+        <div class="notif-dropdown" id="notifDropdown">
+          <header><span>Notificări</span><a href="#" id="markAllRead">Marchează tot</a></header>
+          <div class="notif-item"><div class="dot"></div><div class="body"><strong>Termen nou: PEAD</strong><span>Adăugat în glosar săptămâna asta.</span></div><time>2m</time></div>
+          <div class="notif-item"><div class="dot"></div><div class="body"><strong>Definiție revizuită: P/E</strong><span>Cu un exemplu nou pe TLV.</span></div><time>14m</time></div>
+          <div class="notif-item"><div class="dot"></div><div class="body"><strong>Modul nou disponibil</strong><span>„Diversificare pe BVB" e gata.</span></div><time>1h</time></div>
+        </div>
+      </div>
+      <button class="user-chip"><span class="avatar">A</span><span><span class="name">Andra M.</span><br><span class="tier">Free · 02</span></span></button>
+    </div>
+  </div>
+  <nav class="subnav">
+    <ul>
+      <li><a href="dashboard-editorial.html">Acasă</a></li>
+      <li><a href="portfolio.html">Piață</a></li>
+      <li><a href="portfolio.html">Portofoliu</a></li>
+      <li><a href="watchlist.html">Watchlist</a></li>
+      <li><a href="orders.html">Ordine</a></li>
+      <li><a href="alerts.html">Alerte</a></li>
+      <li><a href="education.html">Educație</a></li>
+    </ul>
+    <div class="right">
+      <span><span class="live-dot"></span> Sesiune BVB · <strong id="liveClock">—</strong></span>
+      <span>Date · <strong>delayed 15min</strong></span>
+    </div>
+  </nav>
+</header>
+
+<div class="shell">
+  <aside class="sidebar">
+    <h6>Investitor</h6>
+    <ul>
+      <li><a href="dashboard-editorial.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Cabinetul meu</a></li>
+      <li><a href="portfolio.html"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="3" y1="13" x2="21" y2="13"/></svg>Portofoliu<span class="count">5</span></a></li>
+      <li><a href="watchlist.html"><svg viewBox="0 0 24 24"><path d="M12 2v3"/><path d="M12 19v3"/><circle cx="12" cy="12" r="9"/><path d="M3 12h3"/><path d="M18 12h3"/></svg>Watchlist<span class="count">8</span></a></li>
+      <li><a href="orders.html"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Ordine<span class="count">2</span></a></li>
+      <li><a href="alerts.html"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Alerte<span class="count">4</span></a></li>
+    </ul>
+    <h6>Învățare</h6>
+    <ul>
+      <li><a href="education.html"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Cursuri</a></li>
+      <li><a href="paper-trading.html"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Paper trading</a></li>
+      <li><a href="glossary.html" class="active"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v13H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v13h10z"/></svg>Glosar BVB</a></li>
+    </ul>
+    <div class="tier-card">
+      <div class="tag">Cuvântul săptămânii</div>
+      <h4>P/E ratio</h4>
+      <p>Cea mai citită definiție din glosar luna asta · 2 142 vizualizări.</p>
+      <button onclick="document.querySelector('[data-term=\'pe\']').scrollIntoView({behavior:'smooth'})">Citește definiția</button>
+    </div>
+    <div class="colophon">v0.4.0 · build 2026.05.09<br>Status: piață deschisă</div>
+  </aside>
+
+  <main class="main">
+
+    <div class="crumb">
+      <span class="left">Glosar BVB · Pagina C3</span>
+      <span><strong id="termCount">0</strong> termeni · ediție mai 2026</span>
+    </div>
+
+    <div class="page-title">
+      <div>
+        <div class="kicker">Capitolul I · Limbajul bursei</div>
+        <h1>Glosarul tău de <em>investitor român.</em></h1>
+        <p class="lede">Toți termenii pe care îi vei întâlni în rapoarte, știri și platforme — explicați în limba română, cu exemple BVB și formule clare.</p>
+      </div>
+      <div class="meta">Ultima actualizare<br><strong>9 mai 2026</strong></div>
+    </div>
+
+    <!-- Search -->
+    <form class="gloss-search" onsubmit="event.preventDefault();">
+      <input type="text" id="searchInput" placeholder="Caută termen (ex. „dividend", „spread", „limit")" autocomplete="off">
+      <button class="btn btn--primary" type="button" onclick="document.getElementById('searchInput').value='';filterTerms();">Curăță</button>
+    </form>
+
+    <!-- Alpha jumper -->
+    <div class="alpha-bar" id="alphaBar"></div>
+
+    <!-- Categories -->
+    <div class="cat-bar" id="catBar"></div>
+
+    <!-- Terms -->
+    <div id="termsContainer"></div>
+
+  </main>
+</div>
+
+<footer class="foot">
+  <span>DIPN Invest SRL · Reglementat ASF · Date BVB delayed 15 min pe Free</span>
+  <span>Tipărit digital cu Fraunces &amp; Inter · © 2026</span>
+</footer>
+
+<script src="assets/dipn.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  // ============================================================
+  // GLOSSARY DATA
+  // ============================================================
+  const terms = [
+    {
+      id: 'ask', term: 'Ask (preț de vânzare)', letter: 'A', cat: 'orders', pron: '/æsk/ · ofertă',
+      reads: 142,
+      body: '<p>Cel mai mic preț la care un vânzător este dispus să cedeze acțiunea în acel moment. Apare ca opusul lui <strong>bid</strong> în carnetul de ordine al BVB. Diferența dintre cele două e <em>spread-ul</em>.</p><p>Pe tickere lichide (TLV, EL) ask-ul se mișcă cu pași mici (0,01 RON). Pe tickere mai puțin lichide poți vedea spread-uri de 1-2% din preț.</p>',
+      example: 'TLV ask 28,42 RON · bid 28,40 RON. Spread-ul: 0,02 RON sau ~0,07%.',
+      see: ['bid', 'spread', 'limit'],
+    },
+    {
+      id: 'aero', term: 'AeRO', letter: 'A', cat: 'regulation', pron: 'piața secundară BVB',
+      reads: 98,
+      body: '<p>Sistem multilateral de tranzacționare al BVB destinat companiilor mici și mijlocii. Reguli mai relaxate decât piața principală, dar și <strong>lichiditate redusă</strong> și risc mai mare.</p><p>Pe DIPN sunt marcate cu un badge „AeRO" în detaliile fiecărui ticker. Free trader-ii trebuie să fie atenți la spread-uri mari.</p>',
+      see: ['bvb-main', 'lichiditate'],
+    },
+    {
+      id: 'bid', term: 'Bid (preț de cumpărare)', letter: 'B', cat: 'orders', pron: '/bɪd/ · cerere',
+      reads: 156,
+      body: '<p>Cel mai mare preț la care un cumpărător e dispus să achiziționeze acțiunea în acel moment. Opus de <strong>ask</strong>.</p><p>Dacă vinzi cu ordin <em>Market</em>, primești bid-ul. Dacă vrei să cumperi imediat, plătești ask-ul.</p>',
+      example: 'EL bid 11,29 RON · ask 11,30 RON. Vinzi Market la EL: încasezi 11,29.',
+      see: ['ask', 'market', 'spread'],
+    },
+    {
+      id: 'bet', term: 'Indicele BET', letter: 'B', cat: 'indicators', pron: 'Bucharest Exchange Trading',
+      reads: 312,
+      body: '<p>Indicele blue-chip al Bursei de Valori București. Cuprinde cele mai lichide ~20 de companii listate (TLV, H2O, EL, SNP, BRD, FP etc.) ponderate pe capitalizare ajustată.</p><p>Este referința de bază pentru performanța pieței românești — comparabil cu DJIA sau FTSE 100, dar la o scară mult mai mică.</p>',
+      see: ['bet-tr', 'capitalizare'],
+    },
+    {
+      id: 'bvb-main', term: 'Piața principală BVB', letter: 'B', cat: 'regulation', pron: 'main market',
+      reads: 87,
+      body: '<p>Piața reglementată cu cerințe stricte de raportare și lichiditate. Aici sunt listate TLV, FP, H2O, SNP și restul companiilor majore din România. <strong>Tranzacționarea în T+2</strong> (decontare la două zile lucrătoare).</p>',
+      see: ['aero', 't-plus-2'],
+    },
+    {
+      id: 'capitalizare', term: 'Capitalizare bursieră', letter: 'C', cat: 'indicators', pron: 'market cap',
+      reads: 134,
+      body: '<p>Valoarea totală a unei companii listate, calculată ca <em>preț × număr de acțiuni emise</em>. Determină mărimea companiei și ponderea ei în indici precum BET.</p>',
+      formula: 'Capitalizare = Preț acțiune × Acțiuni emise',
+      example: 'TLV: 28,40 × 6,4 mld acțiuni ≈ 18,2 mld RON capitalizare.',
+      see: ['bet', 'free-float'],
+    },
+    {
+      id: 'dividend', term: 'Dividend', letter: 'D', cat: 'returns', pron: 'distribuire profit',
+      reads: 287,
+      body: '<p>Parte din profitul companiei distribuită acționarilor, de obicei o dată pe an. Este <em>impozabil cu 8%</em> pentru rezidenții români (din 2023).</p><p>Pe BVB, dividendele se anunță în AGA de primăvară și se plătesc cu o ex-date specifică. <strong>Cumpără acțiunea înainte de ex-date</strong> ca să fii eligibil.</p>',
+      example: 'TLV anunță dividend 0,45 RON/acțiune cu ex-date 22 mai. Cumperi pe 21 mai → primești.',
+      see: ['ex-date', 'yield', 'aga'],
+    },
+    {
+      id: 'ex-date', term: 'Ex-date', letter: 'E', cat: 'returns', pron: 'data ex-dividend',
+      reads: 198,
+      body: '<p>Prima zi în care acțiunea se tranzacționează <em>fără</em> dreptul la următorul dividend. În practică, prețul scade aproximativ cu valoarea dividendului în deschidere.</p><p>Ca să primești dividendul, trebuie să fii proprietar al acțiunii la închiderea zilei <strong>înainte</strong> de ex-date.</p>',
+      see: ['dividend', 'record-date'],
+    },
+    {
+      id: 'eps', term: 'EPS · Earnings Per Share', letter: 'E', cat: 'indicators', pron: 'profit pe acțiune',
+      reads: 165,
+      body: '<p>Profitul net al companiei împărțit la numărul de acțiuni emise. Indicator fundamental care arată cât câștigă efectiv compania <em>pe fiecare acțiune</em>.</p>',
+      formula: 'EPS = Profit net ÷ Acțiuni emise',
+      example: 'TLV: 2,2 mld RON profit ÷ 6,4 mld acțiuni = 0,34 RON EPS.',
+      see: ['pe', 'roe', 'profit-net'],
+    },
+    {
+      id: 'free-float', term: 'Free-float', letter: 'F', cat: 'regulation', pron: 'acțiuni libere',
+      reads: 76,
+      body: '<p>Procentul de acțiuni disponibile efectiv pentru tranzacționare publică, excluzând pachetele deținute de stat, fondatori sau mari investitori instituționali pe termen lung. <strong>Free-float mare = lichiditate mai bună.</strong></p>',
+      see: ['lichiditate', 'capitalizare'],
+    },
+    {
+      id: 'gtd', term: 'GTD · Good Till Date', letter: 'G', cat: 'orders', pron: 'valid până la dată',
+      reads: 118,
+      body: '<p>Tip de validitate a ordinului care îl ține activ în carnet până la o dată specifică aleasă de tine. Util pentru ordine Limit la prețuri „așteptate" — nu trebuie să le replasezi în fiecare zi.</p><p>Pe DIPN poți seta GTD până la 30 de zile pe Free, până la 90 de zile pe Premium.</p>',
+      see: ['day', 'gtc', 'limit'],
+    },
+    {
+      id: 'kyc', term: 'KYC · Know Your Customer', letter: 'K', cat: 'regulation', pron: 'cunoaște-ți clientul',
+      reads: 92,
+      body: '<p>Procesul reglementat prin care brokerii verifică identitatea clienților înainte de a deschide cont — cerință ASF și UE. Include: copie act identitate, dovadă rezidență, declarație de experiență investițională.</p><p>Pe DIPN, KYC se face complet online în 90 secunde prin upload + selfie. Aprobarea durează ~24 ore în zile lucrătoare.</p>',
+      see: ['aml', 'asf'],
+    },
+    {
+      id: 'limit', term: 'Ordin Limit', letter: 'L', cat: 'orders', pron: 'preț maxim/minim',
+      reads: 312,
+      body: '<p>Ordin la care specifici un preț <strong>maxim acceptat</strong> (la cumpărare) sau <strong>minim acceptat</strong> (la vânzare). Se execută doar dacă piața atinge prețul tău sau unul mai bun. Dacă nu, ordinul rămâne în carnet (sau expiră, după validitate).</p>',
+      example: 'Ordin Limit BUY TLV 28,15. Se execută doar dacă ask-ul atinge 28,15 sau mai jos.',
+      see: ['market', 'stop', 'gtd'],
+    },
+    {
+      id: 'lichiditate', term: 'Lichiditate', letter: 'L', cat: 'indicators', pron: 'volum tranzacționat',
+      reads: 128,
+      body: '<p>Cât de ușor poți cumpăra/vinde un volum semnificativ fără să muți prețul. Măsurată prin <em>volum zilnic mediu</em> și <em>spread bid-ask</em>. Pe BVB, doar 5-7 tickere au lichiditate cu adevărat bună.</p>',
+      see: ['spread', 'volum'],
+    },
+    {
+      id: 'market', term: 'Ordin Market', letter: 'M', cat: 'orders', pron: 'la prețul pieței',
+      reads: 245,
+      body: '<p>Ordin executat <strong>imediat la cel mai bun preț disponibil</strong> — fără să specifici un prag. Cumpărarea ia ask-ul; vânzarea ia bid-ul. Pe tickere ilichide, riscul de slippage e mare.</p><p>Folosește Market doar când vrei certitudinea execuției și nu te deranjează un preț ușor diferit de afișaj.</p>',
+      see: ['limit', 'slippage', 'spread'],
+    },
+    {
+      id: 'pe', term: 'P/E · Price to Earnings', letter: 'P', cat: 'indicators', pron: 'preț împărțit la profit',
+      reads: 412,
+      body: '<p>Cel mai cunoscut indicator de evaluare. Arată câți ani de profite curente costă acum o acțiune. <strong>P/E mic = potențial undervalued</strong>, <em>sau companie cu probleme</em>. Niciodată privit izolat — compară-l cu sectorul și cu istoricul companiei.</p>',
+      formula: 'P/E = Preț acțiune ÷ EPS',
+      example: 'TLV: 28,40 ÷ 2,40 EPS = 11,8x P/E. Sub media bancilor central-europene (13-15x).',
+      see: ['eps', 'pb', 'sector'],
+    },
+    {
+      id: 'roe', term: 'ROE · Return on Equity', letter: 'R', cat: 'indicators', pron: 'rentabilitatea capitalului',
+      reads: 142,
+      body: '<p>Profit net raportat la capitalurile proprii. Arată cât de eficient generează compania profit din banii acționarilor. <strong>ROE peste 15% e considerat bun</strong> în majoritatea sectoarelor.</p>',
+      formula: 'ROE = Profit net ÷ Capital propriu',
+      see: ['eps', 'pe'],
+    },
+    {
+      id: 'spread', term: 'Spread', letter: 'S', cat: 'orders', pron: 'diferența bid-ask',
+      reads: 198,
+      body: '<p>Diferența dintre cel mai mare bid și cel mai mic ask. <strong>Spread mic = lichiditate mare.</strong> Spread-ul e un cost ascuns: când cumperi Market la ask și vinzi Market la bid, pierzi spread-ul instant.</p>',
+      example: 'TLV spread tipic: 0,02-0,05 RON (~0,1-0,2%). SNP poate avea spread de 1-2%.',
+      see: ['bid', 'ask', 'lichiditate'],
+    },
+    {
+      id: 'stop', term: 'Ordin Stop', letter: 'S', cat: 'orders', pron: 'declanșare la prag',
+      reads: 167,
+      body: '<p>Ordin care devine <em>activ doar când piața atinge un anumit preț de declanșare</em> (stop trigger). Folosit clasic pentru a limita pierderile (stop-loss) sau pentru a intra într-un breakout. După activare devine Market sau Limit, în funcție de tip.</p>',
+      example: 'Stop SELL pe EL la 10,80 RON. Dacă prețul scade la 10,80, ordinul se declanșează și vinde la piață.',
+      see: ['limit', 'market', 'trailing-stop'],
+    },
+    {
+      id: 't-plus-2', term: 'T+2', letter: 'T', cat: 'regulation', pron: 'decontare la 2 zile',
+      reads: 76,
+      body: '<p>Convenție de decontare BVB: tranzacția se închide efectiv (transfer acțiuni & bani) la <strong>două zile lucrătoare</strong> după execuție. Asta înseamnă că dacă vinzi luni, banii sunt disponibili miercuri.</p>',
+      see: ['settlement', 'bvb-main'],
+    },
+    {
+      id: 'volum', term: 'Volum tranzacționat', letter: 'V', cat: 'indicators', pron: 'număr de acțiuni',
+      reads: 110,
+      body: '<p>Câte acțiuni s-au tranzacționat într-o zi (sau alt interval). Indicator-cheie de lichiditate. <strong>Spike de volum + mișcare de preț</strong> = semnal valid; mișcare de preț pe volum mic = posibil zgomot.</p>',
+      see: ['lichiditate', 'pret-volum-medie'],
+    },
+    {
+      id: 'yield', term: 'Yield (randament dividend)', letter: 'Y', cat: 'returns', pron: 'randament procentual',
+      reads: 156,
+      body: '<p>Procentul anual din preț reprezentat de dividend. <strong>Yield-uri sustenabile pe BVB sunt în zona 3-7%</strong>. Yield-uri foarte mari (peste 10%) sunt frecvent semnal că piața se așteaptă la o reducere a dividendului.</p>',
+      formula: 'Yield = Dividend anual ÷ Preț × 100',
+      example: 'TLV: 0,90 RON dividend / 28,40 preț × 100 = 3,17% yield.',
+      see: ['dividend', 'ex-date'],
+    },
+  ];
+
+  const catLabels = {
+    orders: 'Ordine',
+    indicators: 'Indicatori',
+    regulation: 'Reglementare',
+    returns: 'Randament',
+  };
+  const catCounts = {};
+  terms.forEach(t => { catCounts[t.cat] = (catCounts[t.cat] || 0) + 1; });
+
+  let activeLetter = null;
+  let activeCat = 'all';
+  let searchQ = '';
+
+  document.getElementById('termCount').textContent = terms.length;
+
+  // ============================================================
+  // ALPHA BAR
+  // ============================================================
+  const presentLetters = new Set(terms.map(t => t.letter));
+  const alphaBar = document.getElementById('alphaBar');
+  const alphaHTML = ['ALL', 'A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z'].map(l => {
+    const has = l === 'ALL' || presentLetters.has(l);
+    return '<button data-letter="' + l + '"' + (has ? '' : ' class="disabled" disabled') + (l === 'ALL' ? ' class="active"' : '') + '>' + l + '</button>';
+  }).join('');
+  alphaBar.innerHTML = alphaHTML;
+  alphaBar.querySelectorAll('button:not(.disabled)').forEach(b => {
+    b.addEventListener('click', () => {
+      alphaBar.querySelectorAll('button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      activeLetter = b.dataset.letter === 'ALL' ? null : b.dataset.letter;
+      filterTerms();
+    });
+  });
+
+  // ============================================================
+  // CATEGORY BAR
+  // ============================================================
+  const catBar = document.getElementById('catBar');
+  const cats = [
+    { k: 'all', label: 'Toți', ct: terms.length },
+    { k: 'orders', label: catLabels.orders, ct: catCounts.orders || 0 },
+    { k: 'indicators', label: catLabels.indicators, ct: catCounts.indicators || 0 },
+    { k: 'regulation', label: catLabels.regulation, ct: catCounts.regulation || 0 },
+    { k: 'returns', label: catLabels.returns, ct: catCounts.returns || 0 },
+  ];
+  catBar.innerHTML = cats.map(c => '<button class="chip ' + (c.k === 'all' ? 'active' : '') + '" data-cat="' + c.k + '">' + c.label + ' <span class="ct">' + c.ct + '</span></button>').join('');
+  catBar.querySelectorAll('.chip').forEach(c => {
+    c.addEventListener('click', () => {
+      catBar.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+      c.classList.add('active');
+      activeCat = c.dataset.cat;
+      filterTerms();
+    });
+  });
+
+  // ============================================================
+  // RENDER TERMS
+  // ============================================================
+  function escHtml(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function renderTerms() {
+    const container = document.getElementById('termsContainer');
+    let filtered = terms.filter(t => {
+      if (activeLetter && t.letter !== activeLetter) return false;
+      if (activeCat !== 'all' && t.cat !== activeCat) return false;
+      if (searchQ) {
+        const q = searchQ.toLowerCase();
+        if (!t.term.toLowerCase().includes(q) && !t.body.toLowerCase().includes(q) && !(t.example || '').toLowerCase().includes(q)) return false;
+      }
+      return true;
+    });
+    if (filtered.length === 0) {
+      container.innerHTML = '<div class="empty"><h3>Niciun termen găsit.</h3><p>Schimbă litera, categoria sau șterge căutarea.</p></div>';
+      return;
+    }
+    container.innerHTML = filtered.map(t => {
+      const seeAlso = t.see.map(id => {
+        const target = terms.find(x => x.id === id);
+        const lbl = target ? target.term.split(' ')[0].split('·')[0] : id;
+        return '<a data-jump="' + id + '">' + lbl + '</a>';
+      }).join('');
+      const example = t.example ? '<div class="example">' + t.example + '</div>' : '';
+      const formula = t.formula ? '<div class="formula">' + t.formula + '</div>' : '';
+      return '<article class="term-article" data-term="' + t.id + '">' +
+        '<div class="term-head">' +
+          '<div class="letter">' + t.letter + '</div>' +
+          '<div><h2>' + t.term + '</h2><span class="pron">' + t.pron + '</span></div>' +
+          '<div class="term-meta">Cititori<strong>' + t.reads + '</strong></div>' +
+        '</div>' +
+        '<div class="term-body">' +
+          '<div class="col">' + t.body + formula + '</div>' +
+          '<div class="col">' + (t.body.split('</p>').slice(1).join('</p>') ? '' : '<p>' + (t.example ? 'Vezi exemplu mai jos.' : '') + '</p>') + example + '</div>' +
+        '</div>' +
+        '<div class="term-foot">' +
+          '<div class="see-also"><span>Vezi și</span>' + seeAlso + '</div>' +
+          '<div class="cat-tag">' + catLabels[t.cat] + '</div>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+
+    container.querySelectorAll('a[data-jump]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        const id = a.dataset.jump;
+        const target = document.querySelector('[data-term="' + id + '"]');
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          // term filtered out, reset and try
+          activeLetter = null;
+          activeCat = 'all';
+          searchQ = '';
+          document.getElementById('searchInput').value = '';
+          alphaBar.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.letter === 'ALL'));
+          catBar.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.cat === 'all'));
+          renderTerms();
+          setTimeout(() => {
+            const t2 = document.querySelector('[data-term="' + id + '"]');
+            if (t2) t2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 50);
+        }
+      });
+    });
+  }
+  function filterTerms() {
+    renderTerms();
+  }
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    searchQ = e.target.value;
+    filterTerms();
+  });
+  window.filterTerms = filterTerms;
+
+  renderTerms();
+})();
+</script>
+</body>
+</html>

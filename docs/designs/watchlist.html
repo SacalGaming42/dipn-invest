@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watchlist · DIPN Invest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/dipn.css">
+<style>
+.list-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  margin-bottom: 0;
+  overflow-x: auto;
+}
+.list-tab {
+  padding: 16px 24px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  color: var(--ink-3);
+  border-right: 1px solid var(--hairline);
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  background: transparent;
+  position: relative;
+}
+.list-tab:hover { background: var(--paper-2); color: var(--ink); }
+.list-tab.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+.list-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--persimmon);
+}
+.list-tab .count {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  background: var(--paper-3);
+  color: var(--ink-3);
+  padding: 2px 7px;
+  letter-spacing: 0.04em;
+}
+.list-tab.active .count { background: var(--persimmon); color: var(--paper); }
+.list-tab .add {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.list-actions {
+  margin-left: auto;
+  padding: 0 14px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.search-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  padding: 16px 24px;
+  border: 1px solid var(--rule);
+  border-top: none;
+  background: var(--paper-2);
+  align-items: center;
+}
+.search-row input {
+  background: var(--paper);
+  border: 1px solid var(--hairline-2);
+  padding: 10px 14px;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.search-row input:focus { border-color: var(--ink); outline: none; }
+
+.watch-table-wrap {
+  border: 1px solid var(--rule);
+  border-top: none;
+  background: var(--paper);
+}
+
+.dtable td.spark-cell { padding: 8px 16px; }
+.dtable .row-spark { width: 110px; height: 32px; display: block; }
+
+.dtable td .actions {
+  display: flex;
+  gap: 4px;
+  justify-content: flex-end;
+}
+.dtable td .actions button {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--hairline-2);
+  background: var(--paper);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.dtable td .actions button:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.dtable td .actions button.buy:hover { background: var(--gain); border-color: var(--gain); }
+.dtable td .actions button.alert:hover { background: var(--gold); border-color: var(--gold); }
+.dtable td .actions button.rm:hover { background: var(--loss); border-color: var(--loss); }
+.dtable td .actions button svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.empty-watch {
+  padding: 80px 24px;
+  text-align: center;
+}
+.empty-watch h3 {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 28px;
+  color: var(--ink-3);
+  margin-bottom: 12px;
+}
+
+.suggestions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  margin-bottom: 32px;
+}
+.suggestion {
+  padding: 16px 18px;
+  border-right: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  cursor: pointer;
+  transition: background 150ms ease;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.suggestion:hover { background: var(--paper-2); }
+.suggestion .head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.suggestion .ticker {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+.suggestion .change {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+.suggestion .change.gain { color: var(--gain); }
+.suggestion .change.loss { color: var(--loss); }
+.suggestion .name {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.suggestion .price {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  font-weight: 500;
+}
+.suggestion .add-row {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--persimmon);
+  font-weight: 600;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline);
+}
+
+@media (max-width: 720px) {
+  .list-tab { padding: 14px 16px; font-size: 16px; }
+  .dtable .row-spark { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-top">
+    <a href="dashboard-editorial.html" class="brand"><span>DIPN</span><span class="amp">&amp;</span><span>Invest</span> <span class="vol">Vol I · 03</span></a>
+    <div class="tape"><div class="tape-track" id="tapeTrack"></div></div>
+    <div class="masthead-tools">
+      <button class="tool-btn"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+      <div class="notif-wrap">
+        <button class="tool-btn" id="notifBtn"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="badge" id="notifBadge">3</span></button>
+        <div class="notif-dropdown" id="notifDropdown">
+          <header><span>Notificări</span><a href="#" id="markAllRead">Marchează tot</a></header>
+          <div class="notif-item"><div class="dot"></div><div class="body"><strong>Alertă TLV declanșată</strong><span>Banca Transilvania a depășit pragul de 28,00 RON.</span></div><time>2m</time></div>
+          <div class="notif-item"><div class="dot"></div><div class="body"><strong>Watchlist H2O</strong><span>Hidroelectrica a urcat 2,3% în ultima oră.</span></div><time>14m</time></div>
+          <div class="notif-item"><div class="dot"></div><div class="body"><strong>Modul nou disponibil</strong><span>„Cum citești raportul anual" e gata.</span></div><time>1h</time></div>
+        </div>
+      </div>
+      <button class="user-chip"><span class="avatar">A</span><span><span class="name">Andra M.</span><br><span class="tier">Free · 02</span></span></button>
+    </div>
+  </div>
+  <nav class="subnav" aria-label="Navigație principală">
+    <ul>
+      <li><a href="dashboard-editorial.html">Acasă</a></li>
+      <li><a href="portfolio.html">Piață</a></li>
+      <li><a href="portfolio.html">Portofoliu</a></li>
+      <li><a href="watchlist.html" class="active">Watchlist</a></li>
+      <li><a href="orders.html">Ordine</a></li>
+      <li><a href="alerts.html">Alerte</a></li>
+      <li><a href="education.html">Educație</a></li>
+    </ul>
+    <div class="right">
+      <span><span class="live-dot"></span> Sesiune BVB · <strong id="liveClock">—</strong></span>
+      <span>Date · <strong>delayed 15min</strong></span>
+    </div>
+  </nav>
+</header>
+
+<div class="shell">
+  <aside class="sidebar">
+    <h6>Investitor</h6>
+    <ul>
+      <li><a href="dashboard-editorial.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Cabinetul meu</a></li>
+      <li><a href="portfolio.html"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="3" y1="13" x2="21" y2="13"/></svg>Portofoliu<span class="count">5</span></a></li>
+      <li><a href="watchlist.html" class="active"><svg viewBox="0 0 24 24"><path d="M12 2v3"/><path d="M12 19v3"/><circle cx="12" cy="12" r="9"/><path d="M3 12h3"/><path d="M18 12h3"/></svg>Watchlist<span class="count">8</span></a></li>
+      <li><a href="orders.html"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Ordine<span class="count">2</span></a></li>
+      <li><a href="alerts.html"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Alerte<span class="count">4</span></a></li>
+    </ul>
+    <h6>Învățare</h6>
+    <ul>
+      <li><a href="education.html"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Cursuri</a></li>
+      <li><a href="paper-trading.html"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Paper trading</a></li>
+      <li><a href="glossary.html"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v13H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v13h10z"/></svg>Glosar BVB</a></li>
+    </ul>
+    <div class="tier-card">
+      <div class="tag">Free · 1 din 1 listă</div>
+      <h4>Watchlist nelimitate</h4>
+      <p>Pe Premium creezi câte liste vrei și organizezi tickerele pe sectoare.</p>
+      <button onclick="showToast('Te ducem spre upgrade…', 'Premium')">Upgrade · 39 RON</button>
+    </div>
+    <div class="colophon">v0.4.0 · build 2026.05.09<br>Status: piață deschisă</div>
+  </aside>
+
+  <main class="main">
+
+    <div class="crumb">
+      <span class="left">Watchlist · Pagina B2</span>
+      <span>Ultima actualizare: <strong id="lastUpdate">—</strong></span>
+    </div>
+
+    <div class="page-title">
+      <div>
+        <div class="kicker">Capitolul I · Tickere urmărite</div>
+        <h1>Lista ta de <em>citit zilnic</em></h1>
+        <p class="lede">Tickerele care contează pentru tine, organizate pe categorii. Apasă oricare pentru a deschide tichetul de ordin.</p>
+      </div>
+      <div class="meta">Watchlist activ<br><strong id="activeListName">— Toate</strong></div>
+    </div>
+
+    <!-- TABS -->
+    <div class="list-tabs" role="tablist" id="listTabs">
+      <button class="list-tab active" data-list="all">Toate <span class="count">8</span></button>
+      <button class="list-tab" data-list="energy">Energie <span class="count">3</span></button>
+      <button class="list-tab" data-list="banking">Bancar <span class="count">2</span></button>
+      <button class="list-tab" data-list="tech">Tehnologie <span class="count">1</span></button>
+      <button class="list-tab" data-list="custom">Personalizat <span class="count">2</span></button>
+      <div class="list-actions">
+        <button class="btn btn--sm btn--ghost" onclick="showToast('Pe Premium creezi liste nelimitate.', 'Tier necesar', true)">+ Listă nouă</button>
+      </div>
+    </div>
+
+    <form class="search-row" onsubmit="event.preventDefault(); addTicker();">
+      <input type="text" id="searchInput" placeholder="Caută sau adaugă ticker (ex. DIGI)" maxlength="6" autocomplete="off">
+      <button type="submit" class="btn btn--primary btn--sm">+ Adaugă</button>
+    </form>
+
+    <div class="watch-table-wrap">
+      <table class="dtable" id="watchTable">
+        <thead>
+          <tr>
+            <th data-sort="ticker">Ticker</th>
+            <th data-sort="name">Companie</th>
+            <th data-sort="price" class="num">Preț</th>
+            <th data-sort="change" class="num">Schimbare</th>
+            <th data-sort="volume" class="num">Volum</th>
+            <th>Trend (5z)</th>
+            <th class="num">Acțiune</th>
+          </tr>
+        </thead>
+        <tbody id="watchBody"></tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:32px;">
+      <div style="display:flex;justify-content:space-between;align-items:end;border-bottom:3px double var(--rule);padding-bottom:14px;margin-bottom:20px;">
+        <div>
+          <div class="kicker" style="font-family:var(--mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--persimmon);font-weight:600;margin-bottom:4px;">Capitolul II · Sugestii</div>
+          <h2 style="font-family:var(--serif);font-weight:600;font-size:28px;letter-spacing:-0.01em;">Tickere care <em style="font-style:italic;color:var(--emerald);font-weight:400;">se mișcă astăzi</em></h2>
+        </div>
+      </div>
+      <div class="suggestions" id="suggestions"></div>
+    </div>
+
+  </main>
+</div>
+
+<footer class="foot">
+  <span>DIPN Invest SRL · Reglementat ASF · Date BVB delayed 15 min pe Free</span>
+  <span>Tipărit digital cu Fraunces &amp; Inter · © 2026</span>
+</footer>
+
+<script src="assets/dipn.js"></script>
+<script>
+(function () {
+  'use strict';
+  const fmt = window.fmtRON;
+
+  // ============================================================
+  // DATA
+  // ============================================================
+  const allWatch = [
+    { t: 'TLV',  n: 'Banca Transilvania',     p: 28.40, c: 1.21,  vol: 1284000, cat: 'banking' },
+    { t: 'EL',   n: 'Electrica',              p: 11.30, c: 0.71,  vol: 248000,  cat: 'energy' },
+    { t: 'H2O',  n: 'Hidroelectrica',         p: 12.15, c: 0.49,  vol: 412000,  cat: 'energy' },
+    { t: 'SNP',  n: 'OMV Petrom',             p: 0.612, c: -0.33, vol: 5840000, cat: 'energy' },
+    { t: 'FP',   n: 'Fondul Proprietatea',    p: 2.084, c: -0.12, vol: 380000,  cat: 'custom' },
+    { t: 'DIGI', n: 'Digi Communications',    p: 64.80, c: 0.94,  vol: 92000,   cat: 'tech' },
+    { t: 'BRD',  n: 'BRD Groupe SG',          p: 21.05, c: 0.34,  vol: 184000,  cat: 'banking' },
+    { t: 'M',    n: 'MedLife',                p: 18.90, c: -0.21, vol: 78000,   cat: 'custom' },
+  ];
+
+  const suggestions = [
+    { t: 'TGN',  n: 'Transgaz',         p: 380.00, c: 2.14 },
+    { t: 'AAG',  n: 'Aages',            p: 4.580,  c: 1.78 },
+    { t: 'COTE', n: 'Conpet',           p: 91.20,  c: -0.85 },
+    { t: 'TEL',  n: 'Transelectrica',   p: 38.40,  c: 1.44 },
+    { t: 'BVB',  n: 'BVB SA',           p: 32.20,  c: -0.32 },
+    { t: 'SFG',  n: 'Sphera Franchise', p: 27.80,  c: 0.94 },
+  ];
+
+  let activeList = 'all';
+  let sortBy = 'change', sortDir = 'desc';
+  let watchlist = allWatch.slice();
+
+  function getFiltered() {
+    if (activeList === 'all') return watchlist.slice();
+    return watchlist.filter(w => w.cat === activeList);
+  }
+
+  // ============================================================
+  // SPARKLINE GENERATION
+  // ============================================================
+  function genSpark(updown) {
+    const n = 24;
+    const out = [];
+    let v = 50;
+    for (let i = 0; i < n; i++) {
+      v += (Math.random() - 0.5 + updown * 0.08) * 5;
+      v = Math.max(5, Math.min(95, v));
+      out.push(v);
+    }
+    return out;
+  }
+  function sparkPath(arr, w, h) {
+    const min = Math.min(...arr), max = Math.max(...arr);
+    const range = max - min || 1;
+    return arr.map((v, i) => {
+      const x = (i / (arr.length - 1)) * w;
+      const y = h - ((v - min) / range) * h;
+      return (i === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1);
+    }).join(' ');
+  }
+  // cache one spark per ticker so it doesn't reroll on sort
+  const sparkCache = {};
+  function sparkFor(t, c) {
+    if (!sparkCache[t]) {
+      sparkCache[t] = genSpark(c >= 0 ? 1 : -1);
+    }
+    return sparkCache[t];
+  }
+
+  // ============================================================
+  // RENDER WATCH TABLE
+  // ============================================================
+  function renderWatch() {
+    const filtered = getFiltered();
+    filtered.sort((a, b) => {
+      let av = a[sortBy], bv = b[sortBy];
+      if (sortBy === 'volume') { av = a.vol; bv = b.vol; }
+      if (typeof av === 'string') return sortDir === 'asc' ? av.localeCompare(bv) : bv.localeCompare(av);
+      return sortDir === 'asc' ? av - bv : bv - av;
+    });
+
+    const body = document.getElementById('watchBody');
+    if (filtered.length === 0) {
+      body.innerHTML = '<tr><td colspan="7"><div class="empty-watch"><h3>Nimic în această listă încă.</h3><p>Adaugă un ticker mai sus sau alege altă categorie.</p></div></td></tr>';
+      return;
+    }
+    body.innerHTML = filtered.map(w => {
+      const dec = w.p < 5 ? 3 : 2;
+      const cls = w.c >= 0 ? 'gain' : 'loss';
+      const sign = w.c > 0 ? '+' : '';
+      const series = sparkFor(w.t, w.c);
+      const color = w.c >= 0 ? 'var(--gain)' : 'var(--loss)';
+      return '<tr class="clickable" data-t="' + w.t + '">' +
+        '<td class="ticker">' + w.t + '</td>' +
+        '<td class="name">' + w.n + '</td>' +
+        '<td class="num">' + fmt(w.p, dec) + '</td>' +
+        '<td class="num ' + cls + '">' + sign + w.c.toFixed(2) + '%</td>' +
+        '<td class="num">' + fmt(w.vol, 0) + '</td>' +
+        '<td class="spark-cell"><svg class="row-spark" viewBox="0 0 110 32" preserveAspectRatio="none"><path d="' + sparkPath(series, 110, 32) + '" fill="none" stroke="' + color + '" stroke-width="1.5" stroke-linecap="round"/></svg></td>' +
+        '<td class="num"><div class="actions">' +
+          '<button class="buy" data-act="buy" data-t="' + w.t + '" title="Cumpără"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>' +
+          '<button class="alert" data-act="alert" data-t="' + w.t + '" title="Adaugă alertă"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>' +
+          '<button class="rm" data-act="rm" data-t="' + w.t + '" title="Elimină"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>' +
+        '</div></td>' +
+      '</tr>';
+    }).join('');
+
+    document.querySelectorAll('#watchTable th[data-sort]').forEach(th => {
+      th.classList.remove('sort-asc', 'sort-desc');
+      if (th.dataset.sort === sortBy) th.classList.add(sortDir === 'asc' ? 'sort-asc' : 'sort-desc');
+    });
+
+    body.querySelectorAll('button[data-act]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const act = btn.dataset.act;
+        const t = btn.dataset.t;
+        if (act === 'rm') {
+          watchlist = watchlist.filter(x => x.t !== t);
+          renderWatch();
+          showToast(t + ' eliminat din watchlist.', 'Watchlist');
+        } else if (act === 'alert') {
+          location.href = 'alerts.html';
+        } else if (act === 'buy') {
+          showToast('Te ducem spre tichetul ' + t + '…', 'Acțiune');
+          setTimeout(() => location.href = 'dashboard-editorial.html', 800);
+        }
+      });
+    });
+
+    body.querySelectorAll('tr.clickable').forEach(tr => {
+      tr.addEventListener('click', () => {
+        const t = tr.dataset.t;
+        showToast(t + ' · te ducem spre tichetul de ordin', 'Watchlist');
+        setTimeout(() => location.href = 'dashboard-editorial.html', 800);
+      });
+    });
+  }
+
+  document.querySelectorAll('#watchTable th[data-sort]').forEach(th => {
+    th.addEventListener('click', () => {
+      const k = th.dataset.sort;
+      if (sortBy === k) sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+      else { sortBy = k; sortDir = 'desc'; }
+      renderWatch();
+    });
+  });
+
+  document.querySelectorAll('#listTabs .list-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('#listTabs .list-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      activeList = tab.dataset.list;
+      const map = { all: 'Toate', energy: 'Energie', banking: 'Bancar', tech: 'Tehnologie', custom: 'Personalizat' };
+      document.getElementById('activeListName').textContent = '— ' + map[activeList];
+      renderWatch();
+    });
+  });
+
+  // ============================================================
+  // ADD TICKER
+  // ============================================================
+  window.addTicker = function () {
+    const input = document.getElementById('searchInput');
+    const tk = (input.value || '').trim().toUpperCase();
+    if (!tk) return;
+    if (watchlist.some(w => w.t === tk)) {
+      showToast(tk + ' e deja în watchlist.', 'Info', true);
+      input.value = '';
+      return;
+    }
+    watchlist.unshift({
+      t: tk,
+      n: '— ticker custom',
+      p: Math.random() * 50 + 5,
+      c: Math.random() * 6 - 3,
+      vol: Math.floor(Math.random() * 500000),
+      cat: 'custom',
+    });
+    input.value = '';
+    activeList = 'all';
+    document.querySelectorAll('#listTabs .list-tab').forEach(t => t.classList.toggle('active', t.dataset.list === 'all'));
+    renderWatch();
+    showToast(tk + ' adăugat în watchlist.', 'Watchlist');
+  };
+
+  // ============================================================
+  // SUGGESTIONS
+  // ============================================================
+  document.getElementById('suggestions').innerHTML = suggestions.map(s => {
+    const dec = s.p < 5 ? 3 : 2;
+    const cls = s.c >= 0 ? 'gain' : 'loss';
+    const sign = s.c > 0 ? '+' : '';
+    return '<div class="suggestion" data-t="' + s.t + '">' +
+      '<div class="head"><span class="ticker">' + s.t + '</span><span class="change ' + cls + '">' + sign + s.c.toFixed(2) + '%</span></div>' +
+      '<div class="name">' + s.n + '</div>' +
+      '<div class="price">' + fmt(s.p, dec) + ' RON</div>' +
+      '<div class="add-row">+ Adaugă în watchlist →</div>' +
+    '</div>';
+  }).join('');
+  document.querySelectorAll('.suggestion').forEach(s => {
+    s.addEventListener('click', () => {
+      const t = s.dataset.t;
+      const sug = suggestions.find(x => x.t === t);
+      if (watchlist.some(w => w.t === t)) {
+        showToast(t + ' e deja în watchlist.', 'Info', true);
+        return;
+      }
+      watchlist.unshift({ ...sug, vol: Math.floor(Math.random() * 200000), cat: 'custom' });
+      renderWatch();
+      showToast(t + ' adăugat în watchlist.', 'Watchlist');
+    });
+  });
+
+  // ============================================================
+  // LAST UPDATE STAMP
+  // ============================================================
+  function stamp() {
+    document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString('ro-RO', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  }
+  stamp();
+  setInterval(stamp, 1000);
+
+  renderWatch();
+})();
+</script>
+</body>
+</html>

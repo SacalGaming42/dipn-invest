@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "question": "Ce indicator arată câți ani de profit sunt necesari pentru a recupera prețul acțiunii?",
+    "options": [
+      "EPS (Earnings Per Share)",
+      "P/E (Price-to-Earnings Ratio)",
+      "ROE (Return on Equity)",
+      "EBITDA"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 2,
+    "question": "Ce reprezintă EPS?",
+    "options": [
+      "Prețul acțiunii împărțit la numărul de acțiuni",
+      "Profitul net împărțit la numărul de acțiuni în circulație",
+      "Valoarea contabilă per acțiune",
+      "Dividendul pe acțiune"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 3,
+    "question": "Ce înseamnă un P/E de 5 față de un P/E de 20 pentru aceeași industrie?",
+    "options": [
+      "Acțiunea cu P/E 5 este mai scumpă",
+      "Acțiunea cu P/E 5 poate fi subevaluată relativ la sector",
+      "Acțiunea cu P/E 20 este mai ieftină",
+      "Nu există nicio diferență semnificativă"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 4,
+    "question": "Ce arată indicatorul ROE (Return on Equity)?",
+    "options": [
+      "Rentabilitatea capitalurilor proprii — cât profit generează compania la fiecare leu de capital propriu",
+      "Datoria totală raportată la capitalul propriu",
+      "Randamentul dividendului față de prețul acțiunii",
+      "Creșterea cifrei de afaceri față de anul anterior"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 5,
+    "question": "De unde poți obține situațiile financiare ale companiilor listate la BVB?",
+    "options": [
+      "Exclusiv de la biroul companiei, la cerere",
+      "Platforma BVB și sistemul Arena al ASF",
+      "Doar din rapoartele anuale fizice",
+      "Exclusiv de la brokerul tău"
+    ],
+    "correct": 1
+  }
+]

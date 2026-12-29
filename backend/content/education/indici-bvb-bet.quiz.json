@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "question": "Ce este indicele BET?",
+    "options": [
+      "Un fond de investiții listat la BVB",
+      "Indicele de referință al BVB, care urmărește cele mai lichide ~20 de companii",
+      "O acțiune individuală cu lichiditate mare",
+      "Un instrument derivat tranzacționat la Frankfurt"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 2,
+    "question": "Ce companii sunt incluse în indicele BET-FI?",
+    "options": [
+      "Companiile din sectorul energetic",
+      "Cele mai mari bănci din România",
+      "Societățile de investiții financiare (SIF-urile + Fondul Proprietatea)",
+      "Toate companiile listate pe AeRO"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 3,
+    "question": "Ce sector reprezintă indicele BET-NG?",
+    "options": [
+      "Sectorul energetic (energie, gaze, petrol, utilități)",
+      "Sectorul tehnologic",
+      "Sectorul financiar-bancar",
+      "Sectorul imobiliar"
+    ],
+    "correct": 0
+  },
+  {
+    "id": 4,
+    "question": "De ce este utilă urmărirea indicelui BET pentru un investitor retail?",
+    "options": [
+      "Garantează randamente pozitive pe termen scurt",
+      "Oferă o imagine sintetică a sănătății pieței și un benchmark pentru performanța portofoliului propriu",
+      "Anulează automat comisioanele de tranzacționare",
+      "Indică momentul exact pentru a cumpăra sau vinde"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 5,
+    "question": "Cum este ponderată majoritatea indicilor BVB (ex: BET)?",
+    "options": [
+      "Egal — fiecare companie cu aceeași pondere",
+      "După capitalizarea bursieră ajustată cu free-float (cât din capital se tranzacționează liber)",
+      "Aleator, recalculat lunar",
+      "După cifra de afaceri a companiei"
+    ],
+    "correct": 1
+  }
+]

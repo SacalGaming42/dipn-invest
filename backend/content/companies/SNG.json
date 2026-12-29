@@ -1,0 +1,14 @@
+{
+  "ticker": "SNG",
+  "name": "Romgaz",
+  "sector": "Energie",
+  "industry": "Oil & Gas",
+  "founded_year": 1909,
+  "headquarters": "Mediaș",
+  "employees": 5800,
+  "description": "Romgaz este cel mai mare producător și furnizor de gaze naturale din România, cu o istorie de peste un secol. Compania extrage gaze naturale din zăcămintele din Transilvania și Câmpia de Vest și operează depozite de înmagazinare subterană în Caragele și Totea.\n\nStatul român deține aproximativ 70% din acțiunile Romgaz prin Ministerul Energiei. Compania este listată atât la BVB, cât și la London Stock Exchange și face parte din indicele BET. Romgaz investește în proiecte de energie curată, inclusiv în dezvoltarea perimetrului offshore Neptun Deep din Marea Neagră.",
+  "market_cap": 18700000000,
+  "shares_outstanding": 385422400,
+  "website": "https://www.romgaz.ro",
+  "bvb_profile_url": "https://www.bvb.ro/FinancialInstruments/Details/FinancialInstrumentsDetails.aspx?s=SNG"
+}

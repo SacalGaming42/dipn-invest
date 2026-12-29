@@ -1,0 +1,14 @@
+{
+  "ticker": "EL",
+  "name": "Electrica",
+  "sector": "Energie",
+  "industry": "Utilități Electricitate",
+  "founded_year": 2000,
+  "headquarters": "București",
+  "employees": 7100,
+  "description": "Electrica este unul dintre principalii operatori de distribuție și furnizare a energiei electrice din România, deservind aproximativ 3,6 milioane de clienți în Transilvania, Muntenia de Nord și Moldova. Compania operează o rețea de distribuție de peste 130.000 km.\n\nStatul român deține aproximativ 49% din acțiunile Electrica prin Ministerul Energiei. Compania este listată la BVB și London Stock Exchange. Electrica investește în modernizarea rețelei de distribuție, în contoare inteligente și în soluții de energie regenerabilă pentru clienți.",
+  "market_cap": 4300000000,
+  "shares_outstanding": 346113948,
+  "website": "https://www.electrica.ro",
+  "bvb_profile_url": "https://www.bvb.ro/FinancialInstruments/Details/FinancialInstrumentsDetails.aspx?s=EL"
+}

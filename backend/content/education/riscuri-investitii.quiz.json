@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "question": "Ce este riscul de piață (sistematic)?",
+    "options": [
+      "Riscul specific unei singure companii",
+      "Riscul că prețul unei acțiuni scade din cauza fraudei",
+      "Riscul că întreaga piață scade din cauza unor factori macroeconomici",
+      "Riscul că brokerul tău intră în faliment"
+    ],
+    "correct": 2
+  },
+  {
+    "id": 2,
+    "question": "Cum poate fi redus riscul nesistematic (specific companiei)?",
+    "options": [
+      "Nu poate fi redus în niciun fel",
+      "Prin diversificarea portofoliului în mai multe companii și sectoare",
+      "Prin investiția exclusivă în acțiuni din același sector",
+      "Prin utilizarea exclusivă a ordinelor limită"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 3,
+    "question": "Ce arată indicatorul Beta al unei acțiuni?",
+    "options": [
+      "Randamentul anual al acțiunii față de depozitele bancare",
+      "Sensibilitatea prețului acțiunii față de mișcările pieței (indexului de referință)",
+      "Volatilitatea dividendelor pe ultimii 5 ani",
+      "Ponderea companiei în indicele BET"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 4,
+    "question": "Ce este VaR (Value at Risk) 95%?",
+    "options": [
+      "Câștigul maxim posibil într-o zi normală de tranzacționare",
+      "Pierderea maximă estimată care nu va fi depășită în 95% din zilele de tranzacționare",
+      "Valoarea contabilă a portofoliului",
+      "Randamentul minim garantat"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 5,
+    "question": "Care dintre următoarele NU este o strategie de gestionare a riscului?",
+    "options": [
+      "Stop-loss — vânzare automată când prețul scade sub un nivel prestabilit",
+      "Diversificarea în mai multe clase de active",
+      "Investiția 100% a economiilor într-o singură acțiune cu P/E scăzut",
+      "Rebalansarea periodică a portofoliului"
+    ],
+    "correct": 2
+  }
+]

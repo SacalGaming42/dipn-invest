@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "question": "Ce înseamnă DCA (Dollar-Cost Averaging)?",
+    "options": [
+      "Cumperi tot capitalul disponibil într-o singură tranzacție pentru a reduce comisioanele",
+      "Investești sume egale la intervale regulate (lunar, trimestrial), indiferent de prețul curent al pieței",
+      "Vinzi acțiunile când prețul scade cu 10%",
+      "Investești doar în acțiuni denominate în USD"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 2,
+    "question": "Care e ideea principală a value investing-ului (școala Graham/Buffett)?",
+    "options": [
+      "Cumperi acțiunile cele mai populare în moment",
+      "Cumperi companii ale căror prețuri sunt sub valoarea intrinsecă estimată și le păstrezi pe termen lung",
+      "Vinzi acțiunile zilnic pentru a profita de mici fluctuații",
+      "Investești doar în IPO-uri proaspete"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 3,
+    "question": "Ce e dobânda compusă în contextul investițiilor pe termen lung?",
+    "options": [
+      "Comisionul pe care brokerul îl percepe lunar",
+      "Reinvestirea câștigurilor (dividende + apreciere) astfel încât și acestea generează la rândul lor câștig — efect exponențial în timp",
+      "Impozitul aplicat retroactiv pe câștigurile vechi",
+      "Dobânda fixă a unui depozit bancar"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 4,
+    "question": "De ce e contraproductiv „market timing\"-ul (încercarea de a prinde minime/maxime) pentru un investitor retail?",
+    "options": [
+      "Pentru că ASF interzice tranzacționarea frecventă",
+      "Pentru că statistic, ratarea celor mai bune câteva zile de creștere ale pieței anulează cea mai mare parte din randamentul pe termen lung",
+      "Pentru că BVB închide în weekend",
+      "Pentru că nu se pot plasa ordine după ora 18:00"
+    ],
+    "correct": 1
+  },
+  {
+    "id": 5,
+    "question": "Ce înseamnă „rebalansare\" a portofoliului?",
+    "options": [
+      "A vinde totul și a reîncepe de la zero",
+      "A reajusta periodic ponderile activelor înapoi la alocarea-țintă (ex: 60% acțiuni / 40% obligațiuni), prin cumpărare/vânzare",
+      "A schimba brokerul",
+      "A converti dividendele în EUR"
+    ],
+    "correct": 1
+  }
+]

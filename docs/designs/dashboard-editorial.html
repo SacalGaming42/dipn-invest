@@ -1,0 +1,2475 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIPN Invest — Cabinetul tău de investitor</title>
+<meta name="description" content="Dashboard logged-in DIPN Invest: portofoliu, watchlist, ordine, alerte, paper trading.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   DIPN Invest — DASHBOARD · Editorial Broadsheet (logged-in)
+   Same design language as landing-editorial.html but adapted for
+   data-dense workflows: hairline grid, tabular numerics, no shadows.
+   ===================================================================== */
+:root {
+  --paper:        #F5F1E8;
+  --paper-2:      #EFE9DC;
+  --paper-3:      #E8E0CD;
+  --ink:          #131110;
+  --ink-2:        #2A2622;
+  --ink-3:        #4A433C;
+  --ink-4:        #6A5E51;
+  --rule:         #1A1815;
+  --hairline:     #C8BFA9;
+  --hairline-2:   #B8AC8E;
+
+  --emerald:      #0E5C3A;
+  --emerald-2:    #0A4A2E;
+  --emerald-3:    #D8E5DC;
+  --persimmon:    #D9542B;
+  --persimmon-2:  #B8431F;
+  --gold:         #C28B00;
+
+  --gain:         #0E5C3A;
+  --loss:         #B8431F;
+  --gain-tint:    rgba(14, 92, 58, 0.10);
+  --loss-tint:    rgba(184, 67, 31, 0.10);
+
+  --serif:  'Fraunces', 'Times New Roman', Georgia, serif;
+  --sans:   'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --mono:   'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-image: radial-gradient(rgba(26,24,21,0.035) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+::selection { background: var(--ink); color: var(--paper); }
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+input, select { font: inherit; color: inherit; }
+input:focus-visible, select:focus-visible, button:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   MASTHEAD — slimmer than landing
+   ============================================================ */
+.masthead {
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.masthead-top {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 28px;
+  border-bottom: 1px solid var(--hairline);
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-3);
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-transform: none;
+}
+.brand .amp {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--emerald);
+}
+.brand .vol {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--ink-4);
+  text-transform: uppercase;
+  margin-left: 4px;
+  position: relative;
+  bottom: 2px;
+}
+
+.tape {
+  overflow: hidden;
+  position: relative;
+  height: 22px;
+  border-left: 1px solid var(--hairline);
+  border-right: 1px solid var(--hairline);
+  margin: 0 4px;
+}
+.tape-track {
+  display: flex;
+  gap: 28px;
+  white-space: nowrap;
+  animation: tapeScroll 60s linear infinite;
+  padding-left: 16px;
+  height: 100%;
+  align-items: center;
+}
+.tape-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+.tape-track strong {
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.tape-track .gain { color: var(--gain); }
+.tape-track .loss { color: var(--loss); }
+
+@keyframes tapeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.masthead-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tool-btn {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--hairline-2);
+  background: var(--paper);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: background 150ms ease, color 150ms ease;
+}
+.tool-btn:hover { background: var(--ink); color: var(--paper); }
+.tool-btn svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.tool-btn .badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: var(--persimmon);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0;
+  padding: 2px 5px;
+  border-radius: 9px;
+  min-width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px 4px 4px;
+  border: 1px solid var(--hairline-2);
+  background: var(--paper);
+  font-family: var(--sans);
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink);
+  height: 34px;
+  transition: background 150ms ease;
+}
+.user-chip:hover { background: var(--paper-2); }
+.user-chip .avatar {
+  width: 26px;
+  height: 26px;
+  background: var(--emerald);
+  color: var(--paper);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: -0.02em;
+}
+.user-chip .name { font-weight: 600; }
+.user-chip .tier {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--persimmon);
+  text-transform: uppercase;
+}
+
+.notif-dropdown {
+  position: absolute;
+  top: 44px;
+  right: 0;
+  width: 360px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  z-index: 60;
+  display: none;
+}
+.notif-dropdown.open { display: block; }
+.notif-dropdown header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--persimmon);
+  font-weight: 600;
+}
+.notif-item {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--hairline);
+  display: grid;
+  grid-template-columns: 8px 1fr auto;
+  gap: 12px;
+  align-items: start;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+.notif-item:hover { background: var(--paper-2); }
+.notif-item:last-child { border-bottom: none; }
+.notif-item .dot { width: 8px; height: 8px; background: var(--emerald); border-radius: 50%; margin-top: 6px; }
+.notif-item.read .dot { background: transparent; border: 1px solid var(--hairline-2); }
+.notif-item .body strong { font-family: var(--serif); font-size: 15px; line-height: 1.25; display: block; margin-bottom: 4px; color: var(--ink); }
+.notif-item .body span { font-size: 12px; color: var(--ink-3); line-height: 1.4; }
+.notif-item time { font-family: var(--mono); font-size: 10px; color: var(--ink-4); text-transform: uppercase; letter-spacing: 0.08em; }
+
+.notif-wrap { position: relative; }
+
+.subnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 28px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.subnav ul {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+.subnav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  position: relative;
+  color: var(--ink-3);
+  transition: color 150ms ease;
+}
+.subnav a.active {
+  color: var(--ink);
+}
+.subnav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -11px;
+  height: 2px;
+  background: var(--emerald);
+}
+.subnav a:hover { color: var(--ink); }
+
+.subnav .right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-4);
+  font-weight: 400;
+}
+.subnav .right .live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--persimmon);
+  border-radius: 50%;
+  margin-right: 6px;
+  animation: pulse 2s infinite;
+  vertical-align: middle;
+}
+.subnav .right strong {
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* ============================================================
+   LAYOUT — sidebar | content
+   ============================================================ */
+.shell {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 0;
+  min-height: calc(100vh - 102px);
+}
+
+.sidebar {
+  border-right: 1px solid var(--rule);
+  padding: 28px 0;
+  background: var(--paper);
+}
+
+.sidebar h6 {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  font-weight: 600;
+  padding: 0 24px;
+  margin-bottom: 10px;
+}
+
+.sidebar ul {
+  list-style: none;
+  margin-bottom: 32px;
+}
+.sidebar li a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+  position: relative;
+  transition: background 150ms ease, color 150ms ease;
+  cursor: pointer;
+}
+.sidebar li a svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.sidebar li a:hover { background: var(--paper-2); color: var(--ink); }
+.sidebar li a.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+.sidebar li a.active::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--persimmon);
+}
+.sidebar li a .count {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  background: var(--paper-3);
+  color: var(--ink);
+  padding: 2px 7px;
+  letter-spacing: 0.04em;
+}
+.sidebar li a.active .count { background: var(--persimmon); color: var(--paper); }
+
+.tier-card {
+  margin: 0 16px 24px;
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+  padding: 16px;
+}
+.tier-card .tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--persimmon);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.tier-card h4 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+.tier-card p {
+  font-size: 12px;
+  color: var(--ink-3);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+.tier-card button {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 12px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  width: 100%;
+  transition: background 150ms ease;
+}
+.tier-card button:hover { background: var(--persimmon); border-color: var(--persimmon); }
+
+.sidebar .colophon {
+  padding: 0 24px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  line-height: 1.6;
+  border-top: 1px solid var(--hairline);
+  padding-top: 16px;
+  margin-top: 16px;
+}
+
+/* ============================================================
+   MAIN CONTENT
+   ============================================================ */
+.main {
+  padding: 28px 32px 56px;
+  min-width: 0;
+}
+
+.crumb {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 12px;
+  margin-bottom: 28px;
+}
+.crumb .left { color: var(--persimmon); font-weight: 600; }
+
+/* Welcome strip */
+.welcome {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--rule);
+  margin-bottom: 32px;
+}
+
+.welcome-cell {
+  padding: 24px 24px;
+  border-right: 1px solid var(--rule);
+}
+.welcome-cell:last-child { border-right: none; }
+
+.welcome-cell .label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.welcome-cell.greeting h1 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 38px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-top: 4px;
+}
+.welcome-cell.greeting h1 em { font-style: italic; color: var(--emerald); font-weight: 400; }
+.welcome-cell.greeting p {
+  margin-top: 10px;
+  color: var(--ink-3);
+  font-size: 13px;
+  max-width: 50ch;
+}
+
+.welcome-cell .figure {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 36px;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-feature-settings: "tnum";
+  color: var(--ink);
+  margin-top: 4px;
+}
+.welcome-cell .delta {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.welcome-cell .delta.gain { color: var(--gain); }
+.welcome-cell .delta.loss { color: var(--loss); }
+.welcome-cell .delta svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2.2; fill: none; }
+
+/* Pricing tabs and chart */
+.section-block {
+  border: 1px solid var(--rule);
+  margin-bottom: 32px;
+  background: var(--paper);
+}
+
+.section-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--hairline);
+}
+.section-bar h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+.section-bar h2 em { font-style: italic; color: var(--emerald); font-weight: 400; }
+.section-bar .kicker {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  font-weight: 600;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.toggle-group {
+  display: inline-flex;
+  border: 1px solid var(--hairline-2);
+  background: var(--paper);
+}
+.toggle-group button {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 7px 12px;
+  color: var(--ink-3);
+  border-right: 1px solid var(--hairline-2);
+  transition: background 150ms ease, color 150ms ease;
+  background: transparent;
+}
+.toggle-group button:last-child { border-right: none; }
+.toggle-group button.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+.toggle-group button:hover:not(.active) { background: var(--paper-2); color: var(--ink); }
+
+.chart-wrap {
+  padding: 24px;
+  position: relative;
+}
+.chart-stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid var(--hairline);
+}
+.chart-stat {
+  padding: 16px 24px;
+  border-right: 1px solid var(--hairline);
+}
+.chart-stat:last-child { border-right: none; }
+.chart-stat .l {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.chart-stat .v {
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.chart-stat .v.gain { color: var(--gain); }
+.chart-stat .v.loss { color: var(--loss); }
+
+#chart {
+  width: 100%;
+  height: 320px;
+  display: block;
+  cursor: crosshair;
+}
+#chart .grid { stroke: var(--hairline); stroke-width: 1; stroke-dasharray: 2 4; }
+#chart .axis-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  fill: var(--ink-4);
+  letter-spacing: 0.08em;
+}
+#chart .area-fill { fill: var(--gain-tint); }
+#chart .line { fill: none; stroke: var(--emerald); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#chart .baseline { stroke: var(--persimmon); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.55; fill: none; }
+#chart .hover-dot { fill: var(--emerald); stroke: var(--paper); stroke-width: 2; }
+#chart .crosshair { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 1 3; }
+
+.tooltip {
+  position: absolute;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  border: 1px solid var(--ink);
+  display: none;
+  z-index: 10;
+  white-space: nowrap;
+}
+.tooltip.show { display: block; }
+.tooltip strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+}
+.tooltip .date { color: rgba(245,241,232,0.65); font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; }
+
+/* Bento row 1 — holdings + orders */
+.bento-2col {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 0;
+  margin-bottom: 32px;
+  border: 1px solid var(--rule);
+}
+.bento-2col > * { border-right: 1px solid var(--rule); }
+.bento-2col > *:last-child { border-right: none; }
+
+.holdings-block { background: var(--paper); }
+.holdings-block .section-bar { border-bottom: 1px solid var(--hairline); }
+
+.holdings-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.holdings-table th {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink-4);
+  text-align: left;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--hairline);
+  cursor: pointer;
+  user-select: none;
+  background: var(--paper-2);
+  transition: color 150ms ease;
+}
+.holdings-table th:hover { color: var(--ink); }
+.holdings-table th.num { text-align: right; }
+.holdings-table th .arrow { display: inline-block; margin-left: 4px; opacity: 0.45; }
+.holdings-table th.sort-asc .arrow,
+.holdings-table th.sort-desc .arrow { opacity: 1; color: var(--emerald); }
+
+.holdings-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 13px;
+  vertical-align: middle;
+}
+.holdings-table tbody tr { cursor: pointer; transition: background 120ms ease; }
+.holdings-table tbody tr:hover { background: var(--paper-2); }
+.holdings-table tbody tr.active { background: var(--paper-3); }
+.holdings-table td.ticker {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+.holdings-table td.name {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.holdings-table td.num {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  font-weight: 500;
+}
+.holdings-table td.gain { color: var(--gain); font-weight: 600; }
+.holdings-table td.loss { color: var(--loss); font-weight: 600; }
+.holdings-table td .pill {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  letter-spacing: 0.06em;
+}
+.holdings-table td .pill.gain { background: var(--gain-tint); color: var(--gain); }
+.holdings-table td .pill.loss { background: var(--loss-tint); color: var(--loss); }
+.holdings-table tfoot td {
+  font-weight: 700;
+  background: var(--paper-2);
+  border-bottom: none;
+}
+
+.orders-block { background: var(--paper); }
+.orders-list { padding: 0; }
+.order-row {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--hairline);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  font-size: 13px;
+}
+.order-row:last-child { border-bottom: none; }
+.order-row .side {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 3px 7px;
+  text-transform: uppercase;
+}
+.order-row .side.buy { background: var(--gain-tint); color: var(--gain); }
+.order-row .side.sell { background: var(--loss-tint); color: var(--loss); }
+.order-row .info strong {
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+.order-row .info span {
+  color: var(--ink-3);
+  font-size: 12px;
+  display: block;
+}
+.order-row .meta {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+.order-row .meta strong {
+  display: block;
+  color: var(--ink);
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+.order-row .meta .filled { color: var(--gain); }
+.order-row .meta .pending { color: var(--gold); }
+.order-row .meta .cancelled { color: var(--ink-4); }
+
+.orders-block .empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--ink-4);
+  font-family: var(--serif);
+  font-style: italic;
+}
+
+/* Bento row 2 — order ticket + watchlist + alerts */
+.bento-3col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  margin-bottom: 32px;
+  border: 1px solid var(--rule);
+}
+.bento-3col > * { border-right: 1px solid var(--rule); }
+.bento-3col > *:last-child { border-right: none; }
+
+/* Order Ticket */
+.ticket {
+  background: var(--paper);
+}
+.ticket-form {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.side-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--hairline-2);
+}
+.side-toggle button {
+  padding: 10px 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  transition: background 150ms ease, color 150ms ease;
+}
+.side-toggle button:first-child { border-right: 1px solid var(--hairline-2); }
+.side-toggle button.active.buy { background: var(--gain); color: var(--paper); }
+.side-toggle button.active.sell { background: var(--loss); color: var(--paper); }
+.side-toggle button:hover:not(.active) { background: var(--paper-2); color: var(--ink); }
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+}
+.field label .hint {
+  color: var(--ink-3);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.field input,
+.field select {
+  background: var(--paper);
+  border: 1px solid var(--hairline-2);
+  padding: 11px 12px;
+  font-family: var(--mono);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  transition: border-color 150ms ease;
+  width: 100%;
+}
+.field input:focus,
+.field select:focus { border-color: var(--ink); outline: none; }
+.field input:disabled { background: var(--paper-3); color: var(--ink-4); }
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.summary {
+  background: var(--paper-2);
+  padding: 14px;
+  border: 1px solid var(--hairline);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.summary .sl {
+  color: var(--ink-3);
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+}
+.summary .sv {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: var(--ink);
+}
+.summary .total { font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+
+.submit-btn {
+  padding: 14px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--gain);
+  border: 1px solid var(--gain);
+  transition: background 150ms ease;
+}
+.submit-btn:hover { background: var(--emerald-2); }
+.submit-btn.sell { background: var(--loss); border-color: var(--loss); }
+.submit-btn.sell:hover { background: var(--persimmon-2); }
+
+.ticket-mode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--paper-2);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.ticket-mode .switch {
+  width: 32px;
+  height: 18px;
+  background: var(--ink);
+  position: relative;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+.ticket-mode .switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  background: var(--paper);
+  transition: transform 200ms ease;
+}
+.ticket-mode .switch.on { background: var(--persimmon); }
+.ticket-mode .switch.on::after { transform: translateX(14px); }
+.ticket-mode .label-on, .ticket-mode .label-off {
+  font-weight: 600;
+}
+.ticket-mode .label-off { color: var(--ink); }
+.ticket-mode .label-on { color: var(--ink-4); }
+.ticket-mode.paper .label-off { color: var(--ink-4); }
+.ticket-mode.paper .label-on { color: var(--persimmon); }
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 16px 22px;
+  border: 1px solid var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  z-index: 100;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: transform 250ms ease, opacity 250ms ease;
+  max-width: 360px;
+  border-left: 4px solid var(--emerald);
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.error { border-left-color: var(--loss); }
+.toast strong {
+  font-family: var(--serif);
+  font-size: 16px;
+  display: block;
+  margin-bottom: 4px;
+}
+.toast small {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: rgba(245,241,232,0.65);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Watchlist */
+.watch {
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+}
+.watch-add {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--hairline);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  background: var(--paper-2);
+}
+.watch-add input {
+  background: var(--paper);
+  border: 1px solid var(--hairline-2);
+  padding: 8px 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.watch-add button {
+  padding: 8px 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background 150ms ease;
+}
+.watch-add button:hover { background: var(--emerald); }
+
+.watch-list { flex: 1; }
+
+.watch-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--hairline);
+  align-items: center;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+.watch-row:last-child { border-bottom: none; }
+.watch-row:hover { background: var(--paper-2); }
+.watch-row .t {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.watch-row .t small {
+  display: block;
+  font-family: var(--sans);
+  font-size: 11px;
+  color: var(--ink-4);
+  font-weight: 400;
+  letter-spacing: 0;
+  margin-top: 2px;
+}
+.watch-row .p {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: right;
+}
+.watch-row .c {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  min-width: 60px;
+}
+.watch-row .c.gain { color: var(--gain); }
+.watch-row .c.loss { color: var(--loss); }
+.watch-row .x {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-4);
+  transition: color 150ms ease, background 150ms ease;
+}
+.watch-row .x:hover { color: var(--paper); background: var(--loss); }
+.watch-row .x svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2; }
+
+/* Alerts */
+.alerts {
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+}
+.alerts .add-alert-btn {
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--paper-2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  width: 100%;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+.alerts .add-alert-btn:hover { background: var(--paper-3); }
+.alerts .add-alert-btn svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2; fill: none; }
+
+.alert-form {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--paper-2);
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+.alert-form.open { display: flex; }
+.alert-form .row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+.alert-form input,
+.alert-form select {
+  background: var(--paper);
+  border: 1px solid var(--hairline-2);
+  padding: 7px 9px;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+.alert-form .row-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+.alert-form .row-actions button {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 7px 12px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  transition: all 150ms ease;
+}
+.alert-form .row-actions button.primary { background: var(--ink); color: var(--paper); }
+.alert-form .row-actions button.primary:hover { background: var(--emerald); border-color: var(--emerald); }
+
+.alert-row {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--hairline);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+.alert-row:last-child { border-bottom: none; }
+.alert-row .head {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.alert-row .desc {
+  font-size: 11px;
+  color: var(--ink-3);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+.alert-row .desc strong {
+  font-family: var(--mono);
+  color: var(--ink);
+}
+.alert-row .desc strong.gain { color: var(--gain); }
+.alert-row .desc strong.loss { color: var(--loss); }
+.alert-row .switch {
+  width: 36px;
+  height: 20px;
+  background: var(--ink-4);
+  position: relative;
+  cursor: pointer;
+  transition: background 150ms ease;
+  flex-shrink: 0;
+}
+.alert-row .switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  background: var(--paper);
+  transition: transform 200ms ease;
+}
+.alert-row .switch.on { background: var(--emerald); }
+.alert-row .switch.on::after { transform: translateX(16px); }
+
+/* Education strip */
+.edu-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border: 1px solid var(--rule);
+  margin-bottom: 32px;
+}
+.edu-strip article {
+  padding: 24px;
+  border-right: 1px solid var(--rule);
+  background: var(--paper);
+  cursor: pointer;
+  transition: background 150ms ease;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.edu-strip article:last-child { border-right: none; }
+.edu-strip article:hover { background: var(--paper-2); }
+.edu-strip .num {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--persimmon);
+  font-weight: 600;
+}
+.edu-strip h4 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.edu-strip p {
+  font-size: 12px;
+  color: var(--ink-3);
+  line-height: 1.5;
+}
+.edu-strip .progress-bar {
+  height: 4px;
+  background: var(--paper-3);
+  margin-top: auto;
+  position: relative;
+}
+.edu-strip .progress-bar span {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  background: var(--emerald);
+}
+.edu-strip .meta-pill {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  margin-top: 6px;
+}
+
+/* Footer */
+.foot {
+  padding: 24px 28px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Sortable arrow */
+.arrow-up::after { content: "↑"; }
+.arrow-dn::after { content: "↓"; }
+
+/* Responsive */
+@media (max-width: 1180px) {
+  .bento-3col { grid-template-columns: 1fr 1fr; }
+  .bento-3col > *:nth-child(2) { border-right: none; }
+  .bento-3col > *:nth-child(3) {
+    grid-column: span 2;
+    border-top: 1px solid var(--rule);
+  }
+  .welcome { grid-template-columns: 1fr 1fr; }
+  .welcome-cell:nth-child(2) { border-right: none; }
+  .welcome-cell:nth-child(1), .welcome-cell:nth-child(2) { border-bottom: 1px solid var(--rule); }
+  .chart-stats { grid-template-columns: repeat(3, 1fr); }
+  .chart-stat:nth-child(3) { border-right: none; }
+  .chart-stat:nth-child(4), .chart-stat:nth-child(5) { border-top: 1px solid var(--hairline); }
+  .chart-stat:nth-child(4) { border-right: 1px solid var(--hairline); }
+}
+
+@media (max-width: 980px) {
+  .shell { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .bento-2col { grid-template-columns: 1fr; }
+  .bento-2col > * { border-right: none; border-bottom: 1px solid var(--rule); }
+  .bento-2col > *:last-child { border-bottom: none; }
+  .edu-strip { grid-template-columns: 1fr; }
+  .edu-strip article { border-right: none; border-bottom: 1px solid var(--rule); }
+  .edu-strip article:last-child { border-bottom: none; }
+}
+
+@media (max-width: 720px) {
+  .masthead-top { grid-template-columns: 1fr auto; gap: 10px; padding: 10px 16px; }
+  .masthead-top .tape { display: none; }
+  .subnav { padding: 10px 16px; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .subnav ul { overflow-x: auto; gap: 18px; }
+  .main { padding: 20px 16px 40px; }
+  .welcome { grid-template-columns: 1fr; }
+  .welcome-cell { border-right: none; border-bottom: 1px solid var(--rule); }
+  .welcome-cell:last-child { border-bottom: none; }
+  .bento-3col { grid-template-columns: 1fr; }
+  .bento-3col > * { border-right: none; border-bottom: 1px solid var(--rule); }
+  .bento-3col > *:last-child { border-bottom: none; }
+  .chart-stats { grid-template-columns: 1fr 1fr; }
+  .chart-stat { border-right: 1px solid var(--hairline) !important; border-bottom: 1px solid var(--hairline); }
+  .chart-stat:nth-child(2n) { border-right: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- =====================================================
+     MASTHEAD
+     ===================================================== -->
+<header class="masthead">
+  <div class="masthead-top">
+    <a href="#" class="brand" aria-label="DIPN Invest acasă">
+      DIPN<span class="amp">&amp;</span>Invest <span class="vol">Vol I · 01</span>
+    </a>
+
+    <div class="tape" aria-label="Ticker BVB">
+      <div class="tape-track" id="tapeTrack"></div>
+    </div>
+
+    <div class="masthead-tools">
+      <button class="tool-btn" aria-label="Caută ticker" id="searchBtn" title="Caută">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+
+      <div class="notif-wrap">
+        <button class="tool-btn" aria-label="Notificări" id="notifBtn" title="Notificări">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="badge" id="notifBadge">3</span>
+        </button>
+        <div class="notif-dropdown" id="notifDropdown">
+          <header>
+            <span>Notificări</span>
+            <a href="#" id="markAllRead" style="font-family: var(--mono); font-size: 10px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.16em;">Marchează tot</a>
+          </header>
+          <div class="notif-item">
+            <div class="dot"></div>
+            <div class="body">
+              <strong>Alertă TLV declanșată</strong>
+              <span>Banca Transilvania a depășit pragul de 28,00 RON. Ultima cotație 28,40.</span>
+            </div>
+            <time>2m</time>
+          </div>
+          <div class="notif-item">
+            <div class="dot"></div>
+            <div class="body">
+              <strong>Ordinul tău EL a fost executat</strong>
+              <span>Ai cumpărat 50 acțiuni Electrica la 11,28 RON.</span>
+            </div>
+            <time>14m</time>
+          </div>
+          <div class="notif-item">
+            <div class="dot"></div>
+            <div class="body">
+              <strong>Modul nou disponibil</strong>
+              <span>„Cum citești raportul anual TLV" e gata. Continuă cursul №2.</span>
+            </div>
+            <time>1h</time>
+          </div>
+          <div class="notif-item read">
+            <div class="dot"></div>
+            <div class="body">
+              <strong>Dividend H2O încasat</strong>
+              <span>+147,50 RON de la Hidroelectrica — alocare automată în portofoliu.</span>
+            </div>
+            <time>ieri</time>
+          </div>
+        </div>
+      </div>
+
+      <button class="user-chip" aria-label="Meniu utilizator">
+        <span class="avatar">A</span>
+        <span>
+          <span class="name">Andra M.</span><br>
+          <span class="tier">Free · 02</span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="subnav" aria-label="Navigație principală">
+    <ul>
+      <li><a href="dashboard-editorial.html" class="active">Acasă</a></li>
+      <li><a href="portfolio.html">Piață</a></li>
+      <li><a href="portfolio.html">Portofoliu</a></li>
+      <li><a href="watchlist.html">Watchlist</a></li>
+      <li><a href="orders.html">Ordine</a></li>
+      <li><a href="alerts.html">Alerte</a></li>
+      <li><a href="education.html">Educație</a></li>
+    </ul>
+    <div class="right">
+      <span><span class="live-dot"></span> Sesiune BVB · <strong id="liveClock">14:23:48</strong></span>
+      <span>Date · <strong>delayed 15min</strong></span>
+    </div>
+  </nav>
+</header>
+
+<!-- =====================================================
+     SHELL — sidebar + main
+     ===================================================== -->
+<div class="shell">
+
+  <aside class="sidebar" aria-label="Bara laterală">
+    <h6>Investitor</h6>
+    <ul>
+      <li><a href="dashboard-editorial.html" class="active">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+        Cabinetul meu
+      </a></li>
+      <li><a href="portfolio.html">
+        <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="3" y1="13" x2="21" y2="13"/></svg>
+        Portofoliu
+        <span class="count">5</span>
+      </a></li>
+      <li><a href="watchlist.html">
+        <svg viewBox="0 0 24 24"><path d="M12 2v3"/><path d="M12 19v3"/><circle cx="12" cy="12" r="9"/><path d="M3 12h3"/><path d="M18 12h3"/></svg>
+        Watchlist
+        <span class="count">8</span>
+      </a></li>
+      <li><a href="orders.html">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Ordine
+        <span class="count">2</span>
+      </a></li>
+      <li><a href="alerts.html">
+        <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        Alerte
+        <span class="count">4</span>
+      </a></li>
+    </ul>
+
+    <h6>Învățare</h6>
+    <ul>
+      <li><a href="education.html">
+        <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Cursuri
+      </a></li>
+      <li><a href="paper-trading.html">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Paper trading
+      </a></li>
+      <li><a href="glossary.html">
+        <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v13H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v13h10z"/></svg>
+        Glosar BVB
+      </a></li>
+    </ul>
+
+    <div class="tier-card">
+      <div class="tag">Promovare</div>
+      <h4>Treci la Premium</h4>
+      <p>Date BVB real-time, watchlist nelimitat și export complet — 7 zile gratis.</p>
+      <button onclick="showToast('Te ducem spre upgrade…', 'Premium', false)">Upgrade · 39 RON</button>
+    </div>
+
+    <div class="colophon">
+      v0.4.0 · build 2026.05.09<br>
+      Status: piață deschisă
+    </div>
+  </aside>
+
+  <main class="main" role="main">
+
+    <div class="crumb">
+      <span class="left">Cabinet · Pagina A1</span>
+      <span>Ediție live · joi, 9 mai 2026</span>
+    </div>
+
+    <!-- WELCOME -->
+    <section class="welcome">
+      <div class="welcome-cell greeting">
+        <div class="label">Bună dimineața</div>
+        <h1>Bună, <em>Andra</em>.</h1>
+        <p>Iată cum stai astăzi: portofoliul tău e ușor în plus, două ordine sunt în piață și o alertă a fost declanșată acum câteva minute.</p>
+      </div>
+      <div class="welcome-cell">
+        <div class="label">Total portofoliu</div>
+        <div class="figure" id="portfolioTotal">42 318,40 RON</div>
+        <div class="delta gain">
+          <svg viewBox="0 0 24 24"><polyline points="6 14 12 8 18 14"/></svg>
+          +1,87% astăzi · +624,30 RON
+        </div>
+      </div>
+      <div class="welcome-cell">
+        <div class="label">P&amp;L total</div>
+        <div class="figure">+5 942,18 RON</div>
+        <div class="delta gain">
+          <svg viewBox="0 0 24 24"><polyline points="6 14 12 8 18 14"/></svg>
+          +16,3% all-time
+        </div>
+      </div>
+      <div class="welcome-cell">
+        <div class="label">Disponibil</div>
+        <div class="figure">8 412,90 RON</div>
+        <div class="delta" style="color: var(--ink-4);">
+          Cash · Free balance
+        </div>
+      </div>
+    </section>
+
+    <!-- CHART -->
+    <section class="section-block">
+      <div class="section-bar">
+        <div>
+          <span class="kicker">Capitolul I · Performanță</span>
+          <h2>Portofoliul tău <em>vs.</em> indicele BET</h2>
+        </div>
+        <div class="toggle-group" id="periodToggle" role="tablist">
+          <button class="active" data-period="1D" role="tab">1D</button>
+          <button data-period="1W" role="tab">1S</button>
+          <button data-period="1M" role="tab">1L</button>
+          <button data-period="3M" role="tab">3L</button>
+          <button data-period="1Y" role="tab">1A</button>
+          <button data-period="MAX" role="tab">MAX</button>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <svg id="chart" viewBox="0 0 800 320" preserveAspectRatio="none" aria-label="Chart performanță portofoliu"></svg>
+        <div class="tooltip" id="chartTooltip">
+          <strong id="ttPrice">—</strong>
+          <span class="date" id="ttDate">—</span>
+        </div>
+      </div>
+      <div class="chart-stats">
+        <div class="chart-stat">
+          <div class="l">Ultim</div>
+          <div class="v" id="statLast">42 318,40</div>
+        </div>
+        <div class="chart-stat">
+          <div class="l">Schimbare</div>
+          <div class="v gain" id="statChange">+1,87%</div>
+        </div>
+        <div class="chart-stat">
+          <div class="l">Min · Perioadă</div>
+          <div class="v" id="statLow">41 142,80</div>
+        </div>
+        <div class="chart-stat">
+          <div class="l">Max · Perioadă</div>
+          <div class="v" id="statHigh">42 580,12</div>
+        </div>
+        <div class="chart-stat">
+          <div class="l">Volatilitate</div>
+          <div class="v" id="statVol">2,4%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOLDINGS + ORDERS -->
+    <section class="bento-2col">
+      <div class="holdings-block">
+        <div class="section-bar">
+          <div>
+            <span class="kicker">Capitolul II · Poziții</span>
+            <h2>Ce <em>deții</em> astăzi</h2>
+          </div>
+          <button class="tool-btn" title="Export CSV" onclick="showToast('CSV export e disponibil pe Premium.', 'Tier necesar', true)">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+        </div>
+        <table class="holdings-table" id="holdingsTable">
+          <thead>
+            <tr>
+              <th data-sort="ticker">Ticker <span class="arrow"></span></th>
+              <th data-sort="qty" class="num">Cant. <span class="arrow"></span></th>
+              <th data-sort="avg" class="num">Cost mediu <span class="arrow"></span></th>
+              <th data-sort="price" class="num">Preț <span class="arrow"></span></th>
+              <th data-sort="value" class="num">Valoare <span class="arrow"></span></th>
+              <th data-sort="pl" class="num">P&amp;L <span class="arrow"></span></th>
+            </tr>
+          </thead>
+          <tbody id="holdingsBody"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="4" class="num" style="text-align: right; padding-right: 16px;">Total</td>
+              <td class="num" id="totalValue">—</td>
+              <td class="num gain" id="totalPL">—</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="orders-block">
+        <div class="section-bar">
+          <div>
+            <span class="kicker">Capitolul III · Ordine recente</span>
+            <h2>Activitate</h2>
+          </div>
+        </div>
+        <div class="orders-list">
+          <div class="order-row">
+            <span class="side buy">Buy</span>
+            <div class="info">
+              <strong>EL</strong> · 50 buc @ 11,28
+              <span>Ordin Limit · zi</span>
+            </div>
+            <div class="meta">
+              <strong class="filled">Executat</strong>
+              14:09
+            </div>
+          </div>
+          <div class="order-row">
+            <span class="side sell">Sell</span>
+            <div class="info">
+              <strong>SNP</strong> · 1 200 buc @ 0,615
+              <span>Ordin Limit · GTD</span>
+            </div>
+            <div class="meta">
+              <strong class="pending">În piață</strong>
+              13:42
+            </div>
+          </div>
+          <div class="order-row">
+            <span class="side buy">Buy</span>
+            <div class="info">
+              <strong>TLV</strong> · 30 buc @ 28,15
+              <span>Ordin Limit · zi</span>
+            </div>
+            <div class="meta">
+              <strong class="filled">Executat</strong>
+              11:18
+            </div>
+          </div>
+          <div class="order-row">
+            <span class="side buy">Buy</span>
+            <div class="info">
+              <strong>H2O</strong> · 20 buc @ 12,02
+              <span>Market</span>
+            </div>
+            <div class="meta">
+              <strong class="filled">Executat</strong>
+              10:01
+            </div>
+          </div>
+          <div class="order-row">
+            <span class="side sell">Sell</span>
+            <div class="info">
+              <strong>FP</strong> · 500 buc @ 2,12
+              <span>Limit · zi</span>
+            </div>
+            <div class="meta">
+              <strong class="cancelled">Anulat</strong>
+              ieri
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKET + WATCHLIST + ALERTS -->
+    <section class="bento-3col">
+
+      <!-- Order ticket -->
+      <div class="ticket">
+        <div class="section-bar">
+          <div>
+            <span class="kicker">Capitolul IV · Tichet ordin</span>
+            <h2>Cumpără sau <em>vinde</em></h2>
+          </div>
+        </div>
+        <div class="ticket-mode" id="ticketMode">
+          <div>Mod:</div>
+          <span class="label-off">Real</span>
+          <div class="switch" id="paperSwitch" role="switch" aria-checked="false" aria-label="Comută paper trading"></div>
+          <span class="label-on">Paper</span>
+        </div>
+        <form class="ticket-form" id="ticketForm" onsubmit="event.preventDefault(); submitOrder();">
+          <div class="side-toggle" role="tablist">
+            <button type="button" class="active buy" data-side="BUY" id="sideBuy">Cumpără</button>
+            <button type="button" data-side="SELL" id="sideSell">Vinde</button>
+          </div>
+
+          <div class="field">
+            <label>Ticker <span class="hint" id="tickerHint">BVB</span></label>
+            <select id="tkSymbol">
+              <option value="TLV">TLV — Banca Transilvania</option>
+              <option value="EL" selected>EL — Electrica</option>
+              <option value="H2O">H2O — Hidroelectrica</option>
+              <option value="SNP">SNP — OMV Petrom</option>
+              <option value="FP">FP — Fondul Proprietatea</option>
+              <option value="DIGI">DIGI — Digi Communications</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label>Tip <span class="hint">Limit / Market / Stop</span></label>
+              <select id="tkType">
+                <option value="LIMIT" selected>Limit</option>
+                <option value="MARKET">Market</option>
+                <option value="STOP">Stop</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Validitate</label>
+              <select id="tkTif">
+                <option value="DAY" selected>Zi</option>
+                <option value="GTD">GTD</option>
+                <option value="GTC">GTC</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label>Cantitate</label>
+              <input type="number" id="tkQty" min="1" value="100" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label>Preț <span class="hint" id="priceHint">RON</span></label>
+              <input type="number" id="tkPrice" step="0.01" value="11.30" inputmode="decimal">
+            </div>
+          </div>
+
+          <div class="summary" aria-live="polite">
+            <div class="sl">Volum</div>
+            <div class="sv" id="sumVolume">100 × 11,30</div>
+            <div class="sl">Comision est.</div>
+            <div class="sv" id="sumFee">3,39 RON</div>
+            <div class="sl">Total</div>
+            <div class="sv total" id="sumTotal">1 133,39 RON</div>
+          </div>
+
+          <button class="submit-btn" type="submit" id="submitBtn">Cumpără EL</button>
+        </form>
+      </div>
+
+      <!-- Watchlist -->
+      <div class="watch">
+        <div class="section-bar">
+          <div>
+            <span class="kicker">Capitolul V · Watchlist</span>
+            <h2>Ce <em>urmărești</em></h2>
+          </div>
+          <span style="font-family: var(--mono); font-size: 11px; color: var(--ink-4); letter-spacing: 0.06em;" id="watchCount">8 / nelimitat</span>
+        </div>
+        <form class="watch-add" onsubmit="event.preventDefault(); addToWatch();">
+          <input type="text" id="watchInput" placeholder="ex. DIGI" maxlength="6" aria-label="Adaugă ticker">
+          <button type="submit">+ Adaugă</button>
+        </form>
+        <div class="watch-list" id="watchList"></div>
+      </div>
+
+      <!-- Alerts -->
+      <div class="alerts">
+        <div class="section-bar">
+          <div>
+            <span class="kicker">Capitolul VI · Alerte</span>
+            <h2>Notifică-mă <em>când…</em></h2>
+          </div>
+        </div>
+        <button class="add-alert-btn" id="addAlertBtn">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Adaugă alertă nouă
+        </button>
+        <form class="alert-form" id="alertForm" onsubmit="event.preventDefault(); saveAlert();">
+          <div class="row">
+            <select id="alSym">
+              <option>TLV</option><option>EL</option><option>H2O</option><option>SNP</option><option>FP</option><option>DIGI</option>
+            </select>
+            <select id="alDir">
+              <option value="above">Peste</option>
+              <option value="below">Sub</option>
+            </select>
+            <input id="alPrice" type="number" step="0.01" placeholder="Prag (RON)">
+          </div>
+          <div class="row-actions">
+            <button type="button" id="cancelAlert">Anulează</button>
+            <button type="submit" class="primary">Salvează</button>
+          </div>
+        </form>
+        <div id="alertsList"></div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="edu-strip">
+      <article onclick="showToast('Modul deschis: Cum citești raportul anual', 'Educație')">
+        <span class="num">Curs № 02 · În progres</span>
+        <h4>Cum citești raportul anual al unei companii BVB</h4>
+        <p>Aplică indicatorii P/E, EPS și ROE pe TLV — un caz concret de citit împreună.</p>
+        <div class="meta-pill"><span>Lecția 4 / 7</span><span>57%</span></div>
+        <div class="progress-bar"><span style="width: 57%;"></span></div>
+      </article>
+      <article onclick="showToast('Quiz pornit: Tipuri de ordine', 'Educație')">
+        <span class="num">Quiz nou · Disponibil</span>
+        <h4>Tipuri de ordine: Market, Limit, Stop — ce și când</h4>
+        <p>Verifică-ți înțelegerea practică înainte să trimiți următorul ordin în piață.</p>
+        <div class="meta-pill"><span>10 întrebări</span><span>≈ 6 min</span></div>
+        <div class="progress-bar"><span style="width: 0%;"></span></div>
+      </article>
+      <article onclick="showToast('Webinar marcat în calendar', 'Educație')">
+        <span class="num">Webinar · 12 mai</span>
+        <h4>Diversificare pe BVB cu doar 84 de tickere</h4>
+        <p>Strategii pragmatice pentru o piață mică. Live cu un trader BVB.</p>
+        <div class="meta-pill"><span>Live · 19:00</span><span>+ Q&amp;A</span></div>
+        <div class="progress-bar"><span style="width: 0%;"></span></div>
+      </article>
+    </section>
+
+  </main>
+</div>
+
+<footer class="foot">
+  <span>DIPN Invest SRL · Reglementat ASF · Date BVB delayed 15 min pe Free</span>
+  <span>Tipărit digital cu Fraunces &amp; Inter · © 2026</span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- =====================================================
+     INTERACTIVITY
+     ===================================================== -->
+<script>
+(function () {
+  'use strict';
+
+  // ============================================================
+  // FORMATTING
+  // ============================================================
+  const fmtRON = (n, dec=2) => {
+    return n.toLocaleString('ro-RO', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  };
+
+  // ============================================================
+  // TICKER TAPE — duplicate so the loop is seamless
+  // ============================================================
+  const tape = [
+    { t: 'BET',  p: 17842.30, c: 0.82, gain: true },
+    { t: 'TLV',  p: 28.40,    c: 1.21, gain: true },
+    { t: 'EL',   p: 11.30,    c: 0.71, gain: true },
+    { t: 'H2O',  p: 12.15,    c: 0.49, gain: true },
+    { t: 'SNP',  p: 0.612,    c: -0.33, gain: false },
+    { t: 'FP',   p: 2.084,    c: -0.12, gain: false },
+    { t: 'DIGI', p: 64.80,    c: 0.94, gain: true },
+    { t: 'M',    p: 18.90,    c: -0.21, gain: false },
+    { t: 'BRD',  p: 21.05,    c: 0.34, gain: true },
+    { t: 'TGN',  p: 380.00,   c: 0.00, gain: true },
+  ];
+  const tapeRender = (arr) => arr.map(x => {
+    const cls = x.gain ? 'gain' : 'loss';
+    const sign = x.c > 0 ? '+' : '';
+    const dec = x.p < 5 ? 3 : 2;
+    return `<span>${x.t} <strong>${fmtRON(x.p, dec)}</strong> <span class="${cls}">${sign}${x.c.toFixed(2)}%</span></span>`;
+  }).join('');
+  document.getElementById('tapeTrack').innerHTML = tapeRender(tape) + tapeRender(tape);
+
+  // ============================================================
+  // LIVE CLOCK
+  // ============================================================
+  const clock = document.getElementById('liveClock');
+  const tickClock = () => {
+    const now = new Date();
+    clock.textContent = now.toLocaleTimeString('ro-RO', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  };
+  tickClock();
+  setInterval(tickClock, 1000);
+
+  // ============================================================
+  // NOTIFICATIONS DROPDOWN
+  // ============================================================
+  const notifBtn = document.getElementById('notifBtn');
+  const notifDropdown = document.getElementById('notifDropdown');
+  const notifBadge = document.getElementById('notifBadge');
+  const markAllRead = document.getElementById('markAllRead');
+
+  notifBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    notifDropdown.classList.toggle('open');
+  });
+  document.addEventListener('click', (e) => {
+    if (!notifDropdown.contains(e.target) && !notifBtn.contains(e.target)) {
+      notifDropdown.classList.remove('open');
+    }
+  });
+  markAllRead.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.querySelectorAll('.notif-item').forEach(n => n.classList.add('read'));
+    notifBadge.style.display = 'none';
+  });
+
+  // ============================================================
+  // CHART — period switcher with synthetic data
+  // ============================================================
+  const periodData = {
+    '1D': genSeries(48, 41950, 80, 0.4, 'h'),
+    '1W': genSeries(35, 41200, 240, 1.1, 'd'),
+    '1M': genSeries(30, 39800, 380, 1.6, 'd'),
+    '3M': genSeries(60, 37500, 700, 2.2, 'd'),
+    '1Y': genSeries(52, 32400, 1400, 4.5, 'w'),
+    'MAX': genSeries(48, 24800, 2200, 8.0, 'm'),
+  };
+
+  function genSeries(n, base, drift, vol, step) {
+    const out = [];
+    let v = base;
+    const today = new Date();
+    for (let i = 0; i < n; i++) {
+      const noise = (Math.sin(i * 0.7) + Math.cos(i * 1.3)) * vol * 90;
+      v = v + drift / n + noise;
+      let label;
+      if (step === 'h') {
+        const t = new Date(today);
+        t.setHours(10 + Math.floor(i * 6 / n), Math.round((i * 6 / n - Math.floor(i * 6 / n)) * 60), 0);
+        label = t.toLocaleTimeString('ro-RO', { hour: '2-digit', minute: '2-digit', hour12: false });
+      } else if (step === 'd') {
+        const t = new Date(today);
+        t.setDate(today.getDate() - (n - 1 - i));
+        label = t.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' });
+      } else if (step === 'w') {
+        const t = new Date(today);
+        t.setDate(today.getDate() - (n - 1 - i) * 7);
+        label = t.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' });
+      } else {
+        const t = new Date(today);
+        t.setMonth(today.getMonth() - (n - 1 - i));
+        label = t.toLocaleDateString('ro-RO', { month: 'short', year: '2-digit' });
+      }
+      out.push({ x: i, y: v, label });
+    }
+    return out;
+  }
+
+  const chart = document.getElementById('chart');
+  const tt = document.getElementById('chartTooltip');
+  const ttPrice = document.getElementById('ttPrice');
+  const ttDate = document.getElementById('ttDate');
+
+  let currentPeriod = '1D';
+  let currentSeries = periodData['1D'];
+  let chartScale = null;
+
+  function renderChart(period) {
+    currentPeriod = period;
+    currentSeries = periodData[period];
+    const W = 800, H = 320, pad = { l: 56, r: 16, t: 20, b: 36 };
+    const ys = currentSeries.map(p => p.y);
+    const ymin = Math.min(...ys), ymax = Math.max(...ys);
+    const yPad = (ymax - ymin) * 0.12 || 1;
+    const yLow = ymin - yPad, yHigh = ymax + yPad;
+
+    const xScale = (i) => pad.l + (i / (currentSeries.length - 1)) * (W - pad.l - pad.r);
+    const yScale = (v) => H - pad.b - ((v - yLow) / (yHigh - yLow)) * (H - pad.t - pad.b);
+    chartScale = { xScale, yScale, W, H, pad, yLow, yHigh, ymin, ymax };
+
+    let svg = '';
+
+    // grid + y-axis labels
+    const yTicks = 5;
+    for (let i = 0; i <= yTicks; i++) {
+      const v = yLow + (i / yTicks) * (yHigh - yLow);
+      const y = yScale(v);
+      svg += `<line class="grid" x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}"/>`;
+      svg += `<text class="axis-label" x="${pad.l - 8}" y="${y + 4}" text-anchor="end">${fmtRON(v, 0)}</text>`;
+    }
+    // x-axis labels (~6 of them)
+    const xTicks = Math.min(6, currentSeries.length);
+    for (let i = 0; i < xTicks; i++) {
+      const idx = Math.round((i / (xTicks - 1)) * (currentSeries.length - 1));
+      const x = xScale(idx);
+      svg += `<text class="axis-label" x="${x}" y="${H - pad.b + 18}" text-anchor="middle">${currentSeries[idx].label}</text>`;
+    }
+
+    // baseline (start price)
+    const baseY = yScale(currentSeries[0].y);
+    svg += `<line class="baseline" x1="${pad.l}" y1="${baseY}" x2="${W - pad.r}" y2="${baseY}"/>`;
+
+    // area + line path
+    let pathD = '';
+    let areaD = '';
+    currentSeries.forEach((p, i) => {
+      const x = xScale(i), y = yScale(p.y);
+      pathD += (i === 0 ? `M${x},${y}` : ` L${x},${y}`);
+    });
+    const lastX = xScale(currentSeries.length - 1);
+    const firstX = xScale(0);
+    areaD = pathD + ` L${lastX},${yScale(yLow)} L${firstX},${yScale(yLow)} Z`;
+
+    // detect overall trend; flip color if losing
+    const overall = currentSeries[currentSeries.length - 1].y - currentSeries[0].y;
+    const lineColor = overall >= 0 ? 'var(--gain)' : 'var(--loss)';
+    const fillColor = overall >= 0 ? 'var(--gain-tint)' : 'var(--loss-tint)';
+
+    svg += `<path d="${areaD}" fill="${fillColor}"/>`;
+    svg += `<path class="line" d="${pathD}" stroke="${lineColor}"/>`;
+
+    // crosshair + dot placeholders
+    svg += `<line class="crosshair" id="ch-x" x1="0" y1="${pad.t}" x2="0" y2="${H - pad.b}" style="display:none"/>`;
+    svg += `<circle class="hover-dot" id="ch-dot" cx="0" cy="0" r="5" style="display:none" fill="${lineColor}"/>`;
+
+    chart.innerHTML = svg;
+
+    // update period stats
+    const last = currentSeries[currentSeries.length - 1].y;
+    const first = currentSeries[0].y;
+    const pct = ((last - first) / first) * 100;
+    document.getElementById('statLast').textContent = fmtRON(last, 2);
+    const sChange = document.getElementById('statChange');
+    sChange.textContent = (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%';
+    sChange.classList.toggle('gain', pct >= 0);
+    sChange.classList.toggle('loss', pct < 0);
+    document.getElementById('statLow').textContent = fmtRON(ymin, 2);
+    document.getElementById('statHigh').textContent = fmtRON(ymax, 2);
+    const range = ((ymax - ymin) / first) * 100;
+    document.getElementById('statVol').textContent = range.toFixed(1) + '%';
+  }
+
+  // hover crosshair
+  chart.addEventListener('mousemove', (e) => {
+    if (!chartScale) return;
+    const rect = chart.getBoundingClientRect();
+    const xRatio = (e.clientX - rect.left) / rect.width;
+    const xView = xRatio * chartScale.W;
+    const { pad, W } = chartScale;
+    if (xView < pad.l || xView > W - pad.r) {
+      hideCrosshair();
+      return;
+    }
+    const ratio = (xView - pad.l) / (W - pad.l - pad.r);
+    const idx = Math.round(ratio * (currentSeries.length - 1));
+    const point = currentSeries[Math.max(0, Math.min(currentSeries.length - 1, idx))];
+    const cx = chartScale.xScale(idx);
+    const cy = chartScale.yScale(point.y);
+
+    const chx = document.getElementById('ch-x');
+    const cdot = document.getElementById('ch-dot');
+    if (chx) {
+      chx.setAttribute('x1', cx);
+      chx.setAttribute('x2', cx);
+      chx.style.display = 'block';
+    }
+    if (cdot) {
+      cdot.setAttribute('cx', cx);
+      cdot.setAttribute('cy', cy);
+      cdot.style.display = 'block';
+    }
+
+    const realX = (cx / chartScale.W) * rect.width;
+    const realY = (cy / chartScale.H) * rect.height;
+    tt.classList.add('show');
+    tt.style.left = (realX + 14) + 'px';
+    tt.style.top = (realY - 18) + 'px';
+    ttPrice.textContent = fmtRON(point.y, 2) + ' RON';
+    ttDate.textContent = point.label;
+  });
+  chart.addEventListener('mouseleave', hideCrosshair);
+  function hideCrosshair() {
+    const chx = document.getElementById('ch-x');
+    const cdot = document.getElementById('ch-dot');
+    if (chx) chx.style.display = 'none';
+    if (cdot) cdot.style.display = 'none';
+    tt.classList.remove('show');
+  }
+
+  // period buttons
+  document.querySelectorAll('#periodToggle button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#periodToggle button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderChart(btn.dataset.period);
+    });
+  });
+
+  renderChart('1D');
+  // re-render on resize so the SVG rect stays accurate for tooltip math
+  window.addEventListener('resize', () => renderChart(currentPeriod));
+
+  // ============================================================
+  // HOLDINGS — sortable, click to load chart symbol
+  // ============================================================
+  const holdings = [
+    { ticker: 'TLV',  name: 'Banca Transilvania', qty: 220, avg: 26.40, price: 28.40 },
+    { ticker: 'EL',   name: 'Electrica',          qty: 480, avg: 10.95, price: 11.30 },
+    { ticker: 'H2O',  name: 'Hidroelectrica',     qty: 320, avg: 11.20, price: 12.15 },
+    { ticker: 'SNP',  name: 'OMV Petrom',         qty: 8400, avg: 0.640, price: 0.612 },
+    { ticker: 'FP',   name: 'Fondul Proprietatea', qty: 2100, avg: 2.04, price: 2.084 },
+  ];
+  let sortBy = 'value', sortDir = 'desc';
+
+  function renderHoldings() {
+    const enriched = holdings.map(h => ({
+      ...h,
+      value: h.qty * h.price,
+      pl: (h.price - h.avg) * h.qty,
+      plPct: ((h.price - h.avg) / h.avg) * 100,
+    }));
+    enriched.sort((a, b) => {
+      const av = a[sortBy], bv = b[sortBy];
+      if (typeof av === 'string') return sortDir === 'asc' ? av.localeCompare(bv) : bv.localeCompare(av);
+      return sortDir === 'asc' ? av - bv : bv - av;
+    });
+
+    const body = document.getElementById('holdingsBody');
+    body.innerHTML = enriched.map(h => {
+      const dec = h.price < 5 ? 3 : 2;
+      const plClass = h.pl >= 0 ? 'gain' : 'loss';
+      const plSign = h.pl >= 0 ? '+' : '';
+      return `
+        <tr data-ticker="${h.ticker}">
+          <td class="ticker">${h.ticker}</td>
+          <td class="num">${fmtRON(h.qty, 0)}</td>
+          <td class="num">${fmtRON(h.avg, dec)}</td>
+          <td class="num">${fmtRON(h.price, dec)}</td>
+          <td class="num">${fmtRON(h.value, 2)}</td>
+          <td class="num ${plClass}">${plSign}${fmtRON(h.pl, 2)} <span class="pill ${plClass}">${plSign}${h.plPct.toFixed(2)}%</span></td>
+        </tr>
+      `;
+    }).join('');
+
+    const totalValue = enriched.reduce((s, h) => s + h.value, 0);
+    const totalPL = enriched.reduce((s, h) => s + h.pl, 0);
+    document.getElementById('totalValue').textContent = fmtRON(totalValue, 2);
+    const totEl = document.getElementById('totalPL');
+    totEl.textContent = (totalPL >= 0 ? '+' : '') + fmtRON(totalPL, 2);
+    totEl.className = 'num ' + (totalPL >= 0 ? 'gain' : 'loss');
+
+    // header sort indicator
+    document.querySelectorAll('#holdingsTable th').forEach(th => {
+      const arrow = th.querySelector('.arrow');
+      th.classList.remove('sort-asc', 'sort-desc');
+      if (arrow) arrow.textContent = '';
+      if (th.dataset.sort === sortBy) {
+        th.classList.add(sortDir === 'asc' ? 'sort-asc' : 'sort-desc');
+        if (arrow) arrow.textContent = sortDir === 'asc' ? '↑' : '↓';
+      }
+    });
+
+    // click row → switch ticker on order ticket
+    body.querySelectorAll('tr').forEach(tr => {
+      tr.addEventListener('click', () => {
+        body.querySelectorAll('tr').forEach(t => t.classList.remove('active'));
+        tr.classList.add('active');
+        const sym = tr.dataset.ticker;
+        const select = document.getElementById('tkSymbol');
+        if ([...select.options].some(o => o.value === sym)) {
+          select.value = sym;
+          updateTicketDefaults();
+          recalcSummary();
+        }
+      });
+    });
+  }
+  document.querySelectorAll('#holdingsTable th').forEach(th => {
+    th.addEventListener('click', () => {
+      const key = th.dataset.sort;
+      if (sortBy === key) {
+        sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+      } else {
+        sortBy = key;
+        sortDir = 'desc';
+      }
+      renderHoldings();
+    });
+  });
+  renderHoldings();
+
+  // ============================================================
+  // ORDER TICKET
+  // ============================================================
+  const livePrice = {
+    TLV: 28.40, EL: 11.30, H2O: 12.15, SNP: 0.612, FP: 2.084, DIGI: 64.80,
+  };
+  let side = 'BUY', isPaper = false;
+  const sideBuy = document.getElementById('sideBuy');
+  const sideSell = document.getElementById('sideSell');
+  const submitBtn = document.getElementById('submitBtn');
+  const tkSymbol = document.getElementById('tkSymbol');
+  const tkType = document.getElementById('tkType');
+  const tkQty = document.getElementById('tkQty');
+  const tkPrice = document.getElementById('tkPrice');
+
+  function updateTicketDefaults() {
+    const sym = tkSymbol.value;
+    const px = livePrice[sym] || 1;
+    if (tkType.value !== 'MARKET') tkPrice.value = px.toFixed(px < 5 ? 3 : 2);
+    submitBtn.textContent = (side === 'BUY' ? 'Cumpără ' : 'Vinde ') + sym + (isPaper ? ' (paper)' : '');
+  }
+
+  function recalcSummary() {
+    const qty = parseFloat(tkQty.value) || 0;
+    const price = tkType.value === 'MARKET' ? (livePrice[tkSymbol.value] || 0) : (parseFloat(tkPrice.value) || 0);
+    const volume = qty * price;
+    const fee = Math.max(0.99, volume * 0.003);
+    const total = side === 'BUY' ? volume + fee : volume - fee;
+    document.getElementById('sumVolume').textContent = fmtRON(qty, 0) + ' × ' + fmtRON(price, 2);
+    document.getElementById('sumFee').textContent = fmtRON(fee, 2) + ' RON';
+    document.getElementById('sumTotal').textContent = fmtRON(total, 2) + ' RON';
+  }
+  [tkSymbol, tkType, tkQty, tkPrice].forEach(el => el.addEventListener('input', recalcSummary));
+
+  tkType.addEventListener('change', () => {
+    tkPrice.disabled = tkType.value === 'MARKET';
+    if (tkType.value === 'MARKET') {
+      tkPrice.value = (livePrice[tkSymbol.value] || 0).toFixed(2);
+    }
+    recalcSummary();
+  });
+  tkSymbol.addEventListener('change', () => { updateTicketDefaults(); recalcSummary(); });
+
+  sideBuy.addEventListener('click', () => {
+    side = 'BUY';
+    sideBuy.classList.add('active');
+    sideSell.classList.remove('active');
+    submitBtn.classList.remove('sell');
+    updateTicketDefaults();
+    recalcSummary();
+  });
+  sideSell.addEventListener('click', () => {
+    side = 'SELL';
+    sideSell.classList.add('active');
+    sideBuy.classList.remove('active');
+    submitBtn.classList.add('sell');
+    updateTicketDefaults();
+    recalcSummary();
+  });
+
+  document.getElementById('paperSwitch').addEventListener('click', function () {
+    isPaper = !isPaper;
+    this.classList.toggle('on', isPaper);
+    this.setAttribute('aria-checked', isPaper);
+    document.getElementById('ticketMode').classList.toggle('paper', isPaper);
+    updateTicketDefaults();
+  });
+
+  window.submitOrder = function () {
+    const qty = parseFloat(tkQty.value);
+    if (!qty || qty <= 0) { showToast('Introdu o cantitate validă.', 'Eroare', true); return; }
+    const sym = tkSymbol.value;
+    const word = side === 'BUY' ? 'Cumpără' : 'Vinde';
+    showToast(
+      (isPaper ? '[Paper] ' : '') + word + ' ' + qty + ' ' + sym + ' la ' + tkPrice.value + ' RON.',
+      'Ordin trimis',
+      false
+    );
+  };
+
+  updateTicketDefaults();
+  recalcSummary();
+
+  // ============================================================
+  // WATCHLIST
+  // ============================================================
+  let watchlist = [
+    { t: 'TLV',  n: 'Banca Transilvania', p: 28.40, c: 1.21 },
+    { t: 'EL',   n: 'Electrica',           p: 11.30, c: 0.71 },
+    { t: 'H2O',  n: 'Hidroelectrica',      p: 12.15, c: 0.49 },
+    { t: 'SNP',  n: 'OMV Petrom',          p: 0.612, c: -0.33 },
+    { t: 'FP',   n: 'Fondul Proprietatea', p: 2.084, c: -0.12 },
+    { t: 'DIGI', n: 'Digi Communications', p: 64.80, c: 0.94 },
+    { t: 'BRD',  n: 'BRD Groupe SG',       p: 21.05, c: 0.34 },
+    { t: 'M',    n: 'MedLife',             p: 18.90, c: -0.21 },
+  ];
+
+  const watchListEl = document.getElementById('watchList');
+  const watchCountEl = document.getElementById('watchCount');
+
+  function renderWatch() {
+    watchListEl.innerHTML = watchlist.map((w, i) => {
+      const cls = w.c >= 0 ? 'gain' : 'loss';
+      const sign = w.c > 0 ? '+' : '';
+      const dec = w.p < 5 ? 3 : 2;
+      return `
+        <div class="watch-row" data-i="${i}">
+          <div class="t">${w.t}<small>${w.n}</small></div>
+          <div class="p">${fmtRON(w.p, dec)}</div>
+          <div class="c ${cls}">${sign}${w.c.toFixed(2)}%</div>
+          <button class="x" aria-label="Elimină ${w.t}" data-rm="${i}" type="button">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      `;
+    }).join('') || '<div style="padding:24px;text-align:center;color:var(--ink-4);font-family:var(--serif);font-style:italic;">Watchlist gol — adaugă un ticker.</div>';
+    watchCountEl.textContent = watchlist.length + ' / nelimitat';
+
+    watchListEl.querySelectorAll('.x').forEach(b => {
+      b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const idx = parseInt(b.dataset.rm, 10);
+        watchlist.splice(idx, 1);
+        renderWatch();
+      });
+    });
+    watchListEl.querySelectorAll('.watch-row').forEach(r => {
+      r.addEventListener('click', () => {
+        const w = watchlist[parseInt(r.dataset.i, 10)];
+        const select = document.getElementById('tkSymbol');
+        if ([...select.options].some(o => o.value === w.t)) {
+          select.value = w.t;
+          updateTicketDefaults();
+          recalcSummary();
+          showToast(w.t + ' încărcat în tichet.', 'Watchlist');
+        } else {
+          showToast(w.t + ' nu e în lista de tickere active.', 'Info', true);
+        }
+      });
+    });
+  }
+  renderWatch();
+
+  window.addToWatch = function () {
+    const input = document.getElementById('watchInput');
+    const tk = (input.value || '').trim().toUpperCase();
+    if (!tk) return;
+    if (watchlist.some(w => w.t === tk)) {
+      showToast(tk + ' e deja în watchlist.', 'Info', true);
+      input.value = '';
+      return;
+    }
+    const seed = livePrice[tk] || (Math.random() * 30 + 5);
+    watchlist.unshift({ t: tk, n: '— ticker custom', p: seed, c: (Math.random() * 4 - 2) });
+    input.value = '';
+    renderWatch();
+    showToast(tk + ' adăugat în watchlist.', 'Watchlist');
+  };
+
+  // ============================================================
+  // ALERTS
+  // ============================================================
+  let alerts = [
+    { sym: 'TLV', dir: 'above', price: 30.00, on: true },
+    { sym: 'EL',  dir: 'above', price: 12.00, on: true },
+    { sym: 'SNP', dir: 'below', price: 0.580, on: false },
+    { sym: 'H2O', dir: 'below', price: 11.50, on: true },
+  ];
+  const addAlertBtn = document.getElementById('addAlertBtn');
+  const alertForm = document.getElementById('alertForm');
+  const cancelAlert = document.getElementById('cancelAlert');
+  const alertsList = document.getElementById('alertsList');
+
+  addAlertBtn.addEventListener('click', () => alertForm.classList.toggle('open'));
+  cancelAlert.addEventListener('click', () => alertForm.classList.remove('open'));
+
+  function renderAlerts() {
+    alertsList.innerHTML = alerts.map((a, i) => {
+      const dirClass = a.dir === 'above' ? 'gain' : 'loss';
+      const word = a.dir === 'above' ? 'depășește' : 'coboară sub';
+      const dec = a.price < 5 ? 3 : 2;
+      return `
+        <div class="alert-row">
+          <div>
+            <div class="head">${a.sym}</div>
+            <div class="desc">Notifică-mă când prețul ${word} <strong class="${dirClass}">${fmtRON(a.price, dec)} RON</strong></div>
+          </div>
+          <div class="switch ${a.on ? 'on' : ''}" role="switch" aria-checked="${a.on}" data-i="${i}"></div>
+        </div>
+      `;
+    }).join('');
+    alertsList.querySelectorAll('.switch').forEach(s => {
+      s.addEventListener('click', () => {
+        const i = parseInt(s.dataset.i, 10);
+        alerts[i].on = !alerts[i].on;
+        s.classList.toggle('on', alerts[i].on);
+        s.setAttribute('aria-checked', alerts[i].on);
+      });
+    });
+  }
+  renderAlerts();
+
+  window.saveAlert = function () {
+    const sym = document.getElementById('alSym').value;
+    const dir = document.getElementById('alDir').value;
+    const price = parseFloat(document.getElementById('alPrice').value);
+    if (!price || price <= 0) { showToast('Introdu un prag valid.', 'Eroare', true); return; }
+    alerts.unshift({ sym, dir, price, on: true });
+    document.getElementById('alPrice').value = '';
+    alertForm.classList.remove('open');
+    renderAlerts();
+    showToast('Alertă pentru ' + sym + ' creată.', 'Alerte');
+  };
+
+  // ============================================================
+  // TOAST
+  // ============================================================
+  let toastTimer;
+  window.showToast = function (msg, title, error) {
+    const t = document.getElementById('toast');
+    t.classList.toggle('error', !!error);
+    t.innerHTML = '<strong>' + (title || 'Notificare') + '</strong>' + msg + '<small>' + new Date().toLocaleTimeString('ro-RO', { hour: '2-digit', minute: '2-digit' }) + ' · DIPN Invest</small>';
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3400);
+  };
+
+})();
+</script>
+
+</body>
+</html>

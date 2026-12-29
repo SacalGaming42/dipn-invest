@@ -1,0 +1,14 @@
+{
+  "ticker": "TEL",
+  "name": "Transelectrica",
+  "sector": "Energie",
+  "industry": "Utilități Electricitate",
+  "founded_year": 2000,
+  "headquarters": "București",
+  "employees": 3800,
+  "description": "Transelectrica este operatorul național al sistemului de transport al energiei electrice din România, administrând o rețea de linii electrice de înaltă tensiune de peste 8.700 km. Compania asigură transportul energiei electrice de la producători la distribuitori și mari consumatori industriali.\n\nStatul român deține aproximativ 58% din acțiunile Transelectrica prin Ministerul Energiei. Compania joacă un rol esențial în integrarea României în rețeaua europeană de energie electrică și în gestionarea capacităților de energie regenerabilă intrate în sistem.",
+  "market_cap": 2100000000,
+  "shares_outstanding": 73303142,
+  "website": "https://www.transelectrica.ro",
+  "bvb_profile_url": "https://www.bvb.ro/FinancialInstruments/Details/FinancialInstrumentsDetails.aspx?s=TEL"
+}

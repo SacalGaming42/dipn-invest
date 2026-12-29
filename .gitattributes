@@ -1,0 +1,29 @@
+# Enforce LF line endings - cross-platform Windows + Linux
+* text=auto eol=lf
+*.py text eol=lf
+*.js text eol=lf
+*.jsx text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.sh text eol=lf
+*.env text eol=lf
+*.toml text eol=lf
+Dockerfile text eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+
+# Office formats are zip containers — never EOL-normalize
+*.docx binary
+*.pptx binary
+*.rtf binary
