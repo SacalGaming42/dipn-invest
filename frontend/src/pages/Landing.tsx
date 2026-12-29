@@ -81,20 +81,20 @@ function Landing() {
 
             <div className="hero-meta">
               <div>
-                {t('landing.metaAccounts')}<br />
-                <strong><AnimatedCounter target={12480} /></strong>
-              </div>
-              <div>
-                {t('landing.metaSimTrades')}<br />
-                <strong><AnimatedCounter target={3.2} decimals={1} suffix="M" /></strong>
-              </div>
-              <div>
                 {t('landing.metaTickers')}<br />
-                <strong><AnimatedCounter target={84} /></strong>
+                <strong><AnimatedCounter target={163} /></strong>
               </div>
               <div>
-                {t('landing.metaCourses')}<br />
-                <strong><AnimatedCounter target={47} suffix="K" /></strong>
+                {t('landing.metaLessons')}<br />
+                <strong><AnimatedCounter target={12} /></strong>
+              </div>
+              <div>
+                {t('landing.metaGlossary')}<br />
+                <strong><AnimatedCounter target={9} /></strong>
+              </div>
+              <div>
+                {t('landing.metaLanguages')}<br />
+                <strong><AnimatedCounter target={2} /></strong>
               </div>
             </div>
 
@@ -261,7 +261,7 @@ function Landing() {
             </div>
             <div className="proof-item">
               <div className="stat">
-                <AnimatedCounter target={84} />
+                <AnimatedCounter target={163} />
               </div>
               <div className="label">{t('landing.proof2Label')}</div>
             </div>

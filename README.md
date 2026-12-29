@@ -1,12 +1,19 @@
+![DIPN Invest: practice investing on the Bucharest Stock Exchange](docs/assets/banner.png)
+
 # DIPN Invest
 
 [![CI](https://github.com/SacalGaming42/dipn-invest/actions/workflows/ci.yml/badge.svg)](https://github.com/SacalGaming42/dipn-invest/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![MariaDB](https://img.shields.io/badge/MariaDB-003545?logo=mariadb&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-C6302B?logo=redis&logoColor=white)
+![React 19](https://img.shields.io/badge/React_19-20232A?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0B1120?logo=tailwindcss&logoColor=38BDF8)
 
 A web platform for retail investors on the Bucharest Stock Exchange (BVB): market data, portfolio tracking, paper trading, price alerts, investor education and an AI assistant, in Romanian and English.
 
-**Stack:** FastAPI · SQLAlchemy 2 (async) · MariaDB · Redis · React 19 · TypeScript · Vite · Tailwind CSS
-
-![Dashboard with the BET index chart and portfolio summary](docs/screenshots/dashboard.png)
+[Features](#features) · [Screenshots](#screenshots) · [Engineering highlights](#engineering-highlights) · [Run it locally](#run-it-locally) · [Architecture](docs/ARCHITECTURE.md) · [Team](#team)
 
 > **Student project.** Built by a team for the CST 201 course. It is not a licensed broker, holds no client money and gives no investment advice. Orders are simulated: the broker integration runs against a mock client.
 
@@ -24,11 +31,15 @@ A web platform for retail investors on the Bucharest Stock Exchange (BVB): marke
 | **Education** | 12 lessons with quizzes, plus a glossary of BVB terms |
 | **Subscriptions** | Free and Premium tiers with Stripe billing, or a stubbed checkout when no Stripe key is set |
 
-| Ticker detail | Portfolio risk |
-|---|---|
-| ![Ticker page with a one-year candlestick chart](docs/screenshots/ticker.png) | ![Portfolio risk breakdown](docs/screenshots/portfolio-risk.png) |
+## Screenshots
 
-The screenshots use the bundled seed data. Price history in the seed is synthetic, and the user counts on the landing page are placeholder copy.
+| Dashboard | Ticker detail |
+|---|---|
+| ![Dashboard with the BET index chart and portfolio summary](docs/screenshots/dashboard.png) | ![Ticker page with a one-year candlestick chart](docs/screenshots/ticker.png) |
+| **Portfolio risk** | **Landing page, dark theme** |
+| ![Portfolio risk breakdown](docs/screenshots/portfolio-risk.png) | ![Landing page in the dark theme](docs/screenshots/landing-dark.png) |
+
+The screenshots use the bundled seed data, and the price history in it is synthetic.
 
 ## Engineering highlights
 
